@@ -1,0 +1,48 @@
+/* ==========================================================================
+   PROFIL — Arrière-plan de section blanc pur avec titres noirs, et
+   cartes/champs sombres (#14171f) à texte blanc haute lisibilité
+   ========================================================================== */
+
+.profile-section {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff;
+  color: #090b0f;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+:root.dark .profile-section {
+  background: radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.045), transparent 44%),
+    linear-gradient(155deg, #0b0d11 0%, #14171f 55%, #0e1016 100%);
+  color: #ffffff;
+  border-top-color: rgba(255, 255, 255, 0.08);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.profile-card {
+  background-color: #14171f;
+  border: 1.5px solid #0f172a;
+  border-radius: 18px;
+  overflow: hidden;
+  color: #ffffff;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+:root.dark .profile-card {
+  background-color: #181c26;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+.profile-card:hover {
+  border-color: #ffd500;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+}
+
+.profile-card-header {
+  background-color: #1c202b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}

@@ -1,0 +1,110 @@
+/* ==========================================================================
+   COMPÉTENCES — Pleine largeur, en-tête noir et jaune, corps des cartes
+   blanc avec vignettes techniques structurées haute lisibilité
+   ========================================================================== */
+
+.skills-section {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 82% 16%, rgba(255, 255, 255, 0.045), transparent 46%),
+    linear-gradient(155deg, #0b0d11 0%, #14171f 55%, #0e1016 100%);
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Barre d'onglets architecturale sombre */
+.skills-filter-bar {
+  background-color: #15171e;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Carte d'un domaine de compétences : en-tête blanc (texte noir) et corps bas noir */
+.skill-domain-card {
+  background-color: #14171f;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  overflow: hidden;
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.skill-domain-card:hover {
+  transform: translateY(-2px);
+  border-color: #ffd500;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+.skill-domain-header {
+  background-color: #ffffff;
+  color: #090b0f;
+  border-bottom: 1.5px solid #e2e8f0;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+/* Corps inférieur noir avec vignettes techniques sombres haute lisibilité */
+.skill-domain-body {
+  background-color: #14171f;
+  color: #ffffff;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+:root.dark .skills-section {
+  background: linear-gradient(155deg, #06080b 0%, #0c0f16 55%, #07090d 100%);
+}
+
+:root.dark .skill-domain-card {
+  background-color: #11141c;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+:root.dark .skill-domain-card:hover {
+  border-color: rgba(255, 213, 0, 0.7);
+}
+
+:root.dark .skill-domain-header {
+  background-color: #1e2432;
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+:root.dark .skill-domain-body {
+  background-color: #11141c;
+  color: #f8fafc;
+}
+
+/* Vignette technique structurée sur fond noir : bordure nette et texte blanc */
+.skill-item-tile {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.48rem 0.95rem;
+  border-radius: 10px;
+  background-color: #1f2431;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 2px 0 #090b0f;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.35;
+  transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease, color 140ms ease;
+}
+
+:root.dark .skill-item-tile {
+  background-color: #1d2230;
+  border-color: #475569;
+  box-shadow: 0 2px 0 #07090d;
+  color: #ffffff;
+}
+
+.skill-item-tile:hover,
+:root.dark .skill-item-tile:hover {
+  transform: translateY(-1px);
+  background-color: #ffd500;
+  border-color: #ffd500;
+  box-shadow: 0 2px 0 #090b0f;
+  color: #111827;
+}

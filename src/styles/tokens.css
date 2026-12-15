@@ -1,0 +1,28 @@
+/* ==========================================================================
+   TOKENS — Variables globales de thème et typographie (Times New Roman)
+   ========================================================================== */
+
+:root {
+  /* Couleurs de base (mode clair) */
+  --bg: #ffffff;
+  --soft: #efece4;
+  --ink: #181d27;
+  --mute: #3d4556;
+  --sun: #ffd500;
+
+  /* Typographie Times New Roman */
+  --font-display: "Times New Roman", Times, Georgia, serif;
+  --font-body: "Times New Roman", Times, Georgia, serif;
+
+  color-scheme: light;
+}
+
+/* Couleurs de base (mode sombre) */
+:root.dark {
+  --bg: #0b0d11;
+  --soft: #1e2432;
+  --ink: #f8fafc;
+  --mute: #cbd5e1;
+
+  color-scheme: dark;
+}

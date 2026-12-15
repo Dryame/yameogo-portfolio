@@ -1,0 +1,118 @@
+/* ==========================================================================
+   PARCOURS — Arrière-plan blanc (clair) ou noir profond (sombre),
+   panneaux et champs sombres encadrés par des contours blancs nets
+   ========================================================================== */
+
+.timeline-section {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff;
+  color: #090b0f;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+:root.dark .timeline-section {
+  background: radial-gradient(circle at 76% 18%, rgba(255, 255, 255, 0.045), transparent 46%),
+    linear-gradient(155deg, #0b0d11 0%, #14171f 55%, #0e1016 100%);
+  color: #ffffff;
+  border-top-color: rgba(255, 255, 255, 0.08);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Barre d'onglets claire architecturale sur l'en-tête blanc (passe en sombre sous .dark) */
+.timeline-toolbar-light {
+  background-color: #f1f5f9;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+}
+
+:root.dark .timeline-toolbar-light {
+  background-color: #15171e;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Panneau conteneur sombre à contour blanc net */
+.timeline-dark-panel {
+  background-color: #12151c;
+  border: 2px solid #ffffff;
+  border-radius: 18px;
+  color: #ffffff;
+  box-shadow: 0 0 0 1px #cbd5e1, 0 14px 36px rgba(15, 23, 42, 0.16);
+}
+
+:root.dark .timeline-dark-panel {
+  background-color: #161a24;
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+}
+
+/* Rail vertical avec points jaunes pleins */
+.timeline-rail {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.timeline-rail::before {
+  content: "";
+  position: absolute;
+  left: 0.3125rem;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  width: 2px;
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.timeline-node {
+  position: relative;
+}
+
+.timeline-node::before {
+  content: "";
+  position: absolute;
+  left: -1.5rem;
+  top: 1.2rem;
+  width: 0.6875rem;
+  height: 0.6875rem;
+  border-radius: 9999px;
+  background-color: #ffd500;
+  box-shadow: 0 0 0 4px rgba(255, 213, 0, 0.22);
+  z-index: 1;
+}
+
+/* Champ individuel sombre d'expérience ou de formation à contour blanc */
+.timeline-card {
+  background-color: #181b23;
+  border: 1.5px solid #ffffff;
+  border-radius: 12px;
+  color: #ffffff;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.timeline-card:hover {
+  background-color: #1f2430;
+  border-color: #ffd500;
+}
+
+/* Carte sombre d'un certificat officiel à contour blanc et pied blanc */
+.credential-dark-row {
+  background-color: #14171f;
+  border: 2px solid #ffffff;
+  border-radius: 14px;
+  color: #ffffff;
+  box-shadow: 0 0 0 1px #cbd5e1, 0 10px 26px rgba(15, 23, 42, 0.14);
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+:root.dark .credential-dark-row {
+  background-color: #161a24;
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+
+.credential-dark-row:hover {
+  background-color: #1b202b;
+  border-color: #ffd500;
+}

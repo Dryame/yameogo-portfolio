@@ -1,0 +1,90 @@
+/* ==========================================================================
+   PROJETS — Pleine largeur sur fond noir profond avec champs compacts et
+   fiches blanches haute lisibilité
+   ========================================================================== */
+
+.projects-section {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 22% 16%, rgba(255, 255, 255, 0.045), transparent 46%),
+    linear-gradient(155deg, #0b0d11 0%, #14171f 55%, #0e1016 100%);
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Barre d'onglets et sélecteur de vue architecturaux sombres */
+.project-toolbar-dark {
+  background-color: #15171e;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Enveloppe noire compacte du projet phare et du tableau d'index */
+.project-featured-shell {
+  position: relative;
+  overflow: hidden;
+  background-color: #191b22;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.project-featured-shell:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 213, 0, 0.65);
+}
+
+/* Cartes de grille compactes : cadre sombre + fiche blanche réduite */
+.project-card-shell {
+  position: relative;
+  overflow: hidden;
+  background-color: #191b22;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.project-card-shell:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 213, 0, 0.7);
+}
+
+/* Panneau intérieur blanc compact (passe en ardoise sombre en mode sombre) */
+.project-white-panel {
+  background-color: #ffffff;
+  color: #111827;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+:root.dark .projects-section {
+  background: linear-gradient(155deg, #06080b 0%, #0c0f16 55%, #07090d 100%);
+}
+
+:root.dark .project-white-panel {
+  background-color: #1b202b;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Jetons techniques compacts */
+.project-stack-token {
+  display: inline-block;
+  padding: 0.16rem 0.52rem;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  border: 1px solid #94a3b8;
+  color: #0d0f13;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+:root.dark .project-stack-token {
+  background-color: #252c3b;
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #f8fafc;
+}
