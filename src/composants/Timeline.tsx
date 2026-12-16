@@ -99,6 +99,8 @@ export function Timeline() {
   const [viewMode, setViewMode] = useState<TimelineView>('timeline');
   const [selectedCert, setSelectedCert] = useState<CertificationItem | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const closeCertButtonRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const eduEntries = TIMELINE.filter((t) => t.kind === 'edu');
   const expEntries = TIMELINE.filter((t) => t.kind === 'exp');
@@ -115,14 +117,23 @@ export function Timeline() {
     { id: 'cert', label: 'Certifications', count: CERTIFICATIONS.length },
   ];
 
-  /* Ferme la visionneuse de justificatif avec la touche Échap */
+  /* Ferme la visionneuse avec Échap, bloque le défilement arrière et gère le focus */
   useEffect(() => {
     if (!selectedCert) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeCertButtonRef.current?.focus();
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelectedCert(null);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousFocusRef.current?.focus();
+    };
   }, [selectedCert]);
 
   /* Navigation clavier gauche/droite entre les filtres du parcours */
@@ -487,10 +498,11 @@ export function Timeline() {
           onClick={() => setSelectedCert(null)}
         >
           <div
-            className="relative w-full max-w-3xl overflow-hidden rounded-[24px] bg-[#191B22] text-white border border-white/15 p-3 sm:p-4 space-y-3 shadow-2xl"
+            className="relative w-full max-w-3xl overflow-y-auto max-h-[92vh] rounded-[24px] bg-[#191B22] text-white border border-white/15 p-3 sm:p-4 space-y-3 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              ref={closeCertButtonRef}
               type="button"
               onClick={() => setSelectedCert(null)}
               aria-label="Fermer le document"

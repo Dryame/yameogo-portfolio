@@ -49,6 +49,7 @@ export function Contact() {
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [statusMessage, setStatusMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
 
   /* Copie l'adresse e-mail ou le téléphone avec confirmation visuelle */
@@ -72,8 +73,8 @@ export function Contact() {
     setStatusMessage('');
   };
 
-  /* Valide les champs puis prépare l'envoi via le client de messagerie */
-  const handleSubmit = (e: React.FormEvent) => {
+  /* Valide les champs puis envoie via endpoint configuré ou client mailto */
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
@@ -94,6 +95,41 @@ export function Contact() {
     if (Object.keys(nextErrors).length > 0) {
       setStatusMessage('');
       return;
+    }
+
+    if (PROFILE.contactEndpoint) {
+      try {
+        setIsSubmitting(true);
+        setStatusMessage('');
+        const response = await fetch(PROFILE.contactEndpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: trimmedName,
+            email: trimmedEmail,
+            subject,
+            message: trimmedMessage,
+          }),
+        });
+        if (!response.ok) {
+          throw new Error('HTTP error');
+        }
+        setName('');
+        setEmail('');
+        setMessage('');
+        setStatusMessage('Votre message a bien été envoyé. Merci !');
+        return;
+      } catch {
+        setStatusMessage(
+          'Envoi direct indisponible : utilisez l’adresse e-mail directe ci-contre.'
+        );
+        return;
+      } finally {
+        setIsSubmitting(false);
+      }
     }
 
     const encodedSubject = encodeURIComponent(`${subject} — ${trimmedName}`);
@@ -467,10 +503,11 @@ export function Contact() {
             <div className="pt-2 flex flex-wrap items-center gap-3.5">
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FFD500] text-[#111827] font-bold text-base cursor-pointer transition-colors duration-150 hover:bg-[#111827] hover:text-white dark:hover:bg-white dark:hover:text-[#111827] min-h-[48px]"
+                disabled={isSubmitting}
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FFD500] text-[#111827] font-bold text-base cursor-pointer transition-colors duration-150 hover:bg-[#111827] hover:text-white dark:hover:bg-white dark:hover:text-[#111827] min-h-[48px] disabled:opacity-60 disabled:cursor-wait"
               >
                 <Send className="w-4 h-4" aria-hidden="true" />
-                <span>Envoyer le message</span>
+                <span>{isSubmitting ? 'Envoi en cours...' : 'Envoyer le message'}</span>
               </button>
 
               <button

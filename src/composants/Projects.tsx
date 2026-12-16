@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   Expand,
+  ExternalLink,
   FolderGit2,
   LayoutGrid,
   List,
@@ -37,6 +38,8 @@ export function Projects() {
   const [viewMode, setViewMode] = useState<ViewMode>('bento');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const closeModalButtonRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const tabs: Array<{ id: ProjectFilter; label: string; count: number }> = [
     { id: 'all', label: 'Tous', count: PROJECTS.length },
@@ -57,16 +60,25 @@ export function Projects() {
     ? visibleProjects.filter((p) => p.id !== featuredProject.id)
     : visibleProjects;
 
-  /* Ferme la modale d'aperçu avec la touche Échap */
+  /* Ferme la modale avec Échap, bloque le défilement arrière et gère le focus */
   useEffect(() => {
     if (!selectedProject) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeModalButtonRef.current?.focus();
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setSelectedProject(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousFocusRef.current?.focus();
+    };
   }, [selectedProject]);
 
   /* Navigation clavier gauche/droite entre les onglets de domaine */
@@ -523,10 +535,11 @@ export function Projects() {
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="project-featured-shell relative w-full max-w-2xl p-3 sm:p-4 space-y-3 shadow-2xl"
+            className="project-featured-shell relative w-full max-w-2xl p-3 sm:p-4 space-y-3 shadow-2xl max-h-[92vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              ref={closeModalButtonRef}
               type="button"
               onClick={() => setSelectedProject(null)}
               aria-label="Fermer l’aperçu du projet"
@@ -581,6 +594,14 @@ export function Projects() {
                 {selectedProject.text}
               </p>
 
+              {selectedProject.details && selectedProject.details.length > 0 && (
+                <ul className="m-0 pl-5 space-y-1.5 text-sm text-[#1F2937] dark:text-[#E2E8F0]">
+                  {selectedProject.details.map((detail) => (
+                    <li key={detail}>{detail}</li>
+                  ))}
+                </ul>
+              )}
+
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {selectedProject.stack.map((tech) => (
                   <span key={tech} className="project-stack-token">
@@ -606,6 +627,18 @@ export function Projects() {
                     <Lock className="w-4 h-4" aria-hidden="true" />
                     <span>Projet confidentiel ou interne (aucun dépôt public).</span>
                   </span>
+                )}
+
+                {selectedProject.demoUrl && (
+                  <a
+                    href={selectedProject.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white dark:bg-[#242936] border border-[#111827] dark:border-white/25 text-[#111827] dark:text-white font-bold text-sm no-underline hover:bg-[#F1F4F8] dark:hover:bg-[#FFD500] dark:hover:text-[#111827] dark:hover:border-[#FFD500] transition-colors"
+                  >
+                    <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                    <span>Voir la démo</span>
+                  </a>
                 )}
               </div>
             </div>

@@ -23,7 +23,9 @@ export interface ProjectItem {
   imagePosition?: string;
   imageBg?: string;
   link?: string;
+  demoUrl?: string;
   text: string;
+  details?: string[];
   stack: string[];
 }
 
@@ -63,6 +65,29 @@ export interface SchoolItem {
   alt: string;
 }
 
+export interface ProfileData {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  phoneHref: string;
+  githubUrl: string;
+  githubLabel: string;
+  location: string;
+  /** Déposez votre PDF dans public/medias/cv/ puis renseignez '/medias/cv/votre-cv.pdf' */
+  cvUrl?: string;
+  /** Optionnel : URL Formspree ou Web3Forms pour envoyer le formulaire sans client mail */
+  contactEndpoint?: string;
+  portraitImage: string;
+  portraitAlt: string;
+  speakingImage: string;
+  speakingAlt: string;
+  speakingTitle: string;
+  speakingSubtitle: string;
+  aboutParagraphs: string[];
+  schools: SchoolItem[];
+}
+
 /* --------------------------------------------------------------------------
    2. Identité, coordonnées et présentation personnelle
    -------------------------------------------------------------------------- */
@@ -70,7 +95,7 @@ export interface SchoolItem {
 const GITHUB_URL = 'https://github.com/Dryame';
 const repoUrl = (name: string) => `${GITHUB_URL}/${name}`;
 
-export const PROFILE = {
+export const PROFILE: ProfileData = {
   firstName: 'Idrissa',
   lastName: 'Yaméogo',
   email: 'yamidrissa@epo.gov.bf',
@@ -107,7 +132,7 @@ export const PROFILE = {
       logo: '/medias/logos/ulbo.png',
       alt: 'Logo de l’Université de Ouahigouya',
     },
-  ] as SchoolItem[],
+  ],
 };
 
 /* --------------------------------------------------------------------------

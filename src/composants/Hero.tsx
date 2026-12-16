@@ -7,11 +7,29 @@
  * ============================================================================
  */
 
-import { ArrowRight, ArrowUpRight, Github, User } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { ArrowRight, ArrowUpRight, Download, Github, User } from 'lucide-react';
 import { PROFILE } from '../donnees/portfolio';
 import { ResilientImage } from './ResilientImage';
 
 export function Hero() {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  /* Met la vidéo d'arrière-plan en pause si l'utilisateur préfère les animations réduites */
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || typeof window === 'undefined') return;
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncMotion = () => {
+      if (mediaQuery.matches) {
+        video.pause();
+      }
+    };
+    syncMotion();
+    mediaQuery.addEventListener('change', syncMotion);
+    return () => mediaQuery.removeEventListener('change', syncMotion);
+  }, []);
+
   return (
     <section
       id="accueil"
@@ -23,11 +41,12 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         <video
+          ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           className="w-full h-full object-cover object-center scale-[1.1] opacity-85 dark:opacity-75"
         >
           <source
@@ -101,6 +120,18 @@ export function Hero() {
               <User className="w-4 h-4" aria-hidden="true" />
               <span>Me contacter</span>
             </a>
+
+            {PROFILE.cvUrl && (
+              <a
+                href={PROFILE.cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 border border-white/30 text-white font-bold text-sm sm:text-base no-underline transition-all duration-150 hover:bg-[#FFD500] hover:text-[#111827] hover:border-[#FFD500] whitespace-nowrap shrink-0 min-h-[48px]"
+              >
+                <Download className="w-4 h-4" aria-hidden="true" />
+                <span>Télécharger CV</span>
+              </a>
+            )}
 
             <a
               href={PROFILE.githubUrl}
