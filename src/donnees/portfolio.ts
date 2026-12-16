@@ -57,6 +57,7 @@ export interface CertificationItem {
 export interface SchoolItem {
   id: string;
   shortName: string;
+  fullName: string;
   degree: string;
   logo: string;
   alt: string;
@@ -93,6 +94,7 @@ export const PROFILE = {
     {
       id: 'epo',
       shortName: 'EPO',
+      fullName: 'École Polytechnique de Ouagadougou',
       degree: 'Ingéniorat, Génie informatique',
       logo: '/medias/logos/epo.png',
       alt: 'Logo de l’École Polytechnique de Ouagadougou',
@@ -100,6 +102,7 @@ export const PROFILE = {
     {
       id: 'ulbo',
       shortName: 'ULBO',
+      fullName: 'Université de Ouahigouya (ex ULBO)',
       degree: 'Licence, Mathématiques appliquées',
       logo: '/medias/logos/ulbo.png',
       alt: 'Logo de l’Université de Ouahigouya',

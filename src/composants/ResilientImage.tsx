@@ -54,7 +54,6 @@ export function ResilientImage({
       width={width}
       height={height}
       loading={loading}
-      referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}
       style={style}

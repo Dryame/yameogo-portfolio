@@ -28,11 +28,6 @@ const ABOUT_PILLARS = [
   },
 ];
 
-const SCHOOL_FULL_NAMES: Record<string, string> = {
-  epo: 'École Polytechnique de Ouagadougou',
-  ulbo: 'Université de Ouahigouya (ex ULBO)',
-};
-
 export function Profile() {
   return (
     <section
@@ -190,7 +185,7 @@ export function Profile() {
                           {school.shortName}
                         </strong>
                         <span className="text-xs font-bold text-[#E2E8F0] truncate">
-                          {SCHOOL_FULL_NAMES[school.id]}
+                          {school.fullName}
                         </span>
                       </div>
                       <span className="px-2.5 py-0.5 rounded-full bg-[#242936] border border-white/15 text-xs font-bold text-white tabular-nums shrink-0">

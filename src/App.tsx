@@ -17,7 +17,7 @@ import { Contact } from './composants/Contact';
 import { Footer } from './composants/Footer';
 
 const SECTION_IDS = ['accueil', 'profil', 'projets', 'competences', 'parcours', 'contact'];
-const THEME_STORAGE_KEY = 'portfolio-theme-v3';
+const THEME_STORAGE_KEY = 'portfolio-theme';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('profil');
