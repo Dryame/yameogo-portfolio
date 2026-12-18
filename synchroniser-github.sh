@@ -1,31 +1,31 @@
 #!/usr/bin/env bash
-# Script portable pour localiser le zip du portfolio et synchroniser avec GitHub
+# Script pour localiser le zip du portfolio et synchroniser avec Dryame/yameogo-portfolio
 
 # Encapsule tout le script dans une fonction pour ne jamais fermer votre terminal en cas d'erreur
 synchroniser_portfolio() {
-  # Adresse du dépôt distant GitHub
-  local REPO_URL="https://github.com/Dryame/yameogo-potfolio.git"
-  # Nom exact attendu du fichier téléchargé
+  # Adresse exacte du dépôt GitHub existant
+  local REPO_URL="https://github.com/Dryame/yameogo-portfolio.git"
+  # Nom exact attendu de l'archive téléchargée
   local ZIP_EXACT="idrissa-yaméogo-—-portfolio.zip"
   # Dossier local où sera cloné ou mis à jour le dépôt
-  local REPO_DIR="$HOME/yameogo-potfolio"
+  local REPO_DIR="$HOME/yameogo-portfolio"
   # Dossier temporaire pour extraire l'archive sans écraser .git
   local TMP_DIR=""
-  # Chemin complet du fichier zip détecté
+  # Chemin complet du fichier zip trouvé
   local ZIP_PATH=""
-  # Branche Git utilisée pour l'envoi
+  # Nom de la branche principale distante détectée automatiquement
   local BRANCH=""
-  # Dossier source contenant les fichiers extraits
+  # Dossier source des fichiers extraits
   local SRC_DIR=""
 
-  # Crée un dossier temporaire compatible Linux, macOS et Git Bash Windows
+  # Crée un dossier temporaire compatible Linux, macOS, WSL et Git Bash
   TMP_DIR="$(mktemp -d 2>/dev/null || mktemp -d -t portfolio_sync)"
   if [[ -z "$TMP_DIR" || ! -d "$TMP_DIR" ]]; then
     echo "Erreur : impossible de créer un dossier temporaire."
     return 1
   fi
 
-  # Liste des dossiers où rechercher l'archive téléchargée
+  # Liste des emplacements courants où chercher le fichier téléchargé
   local SEARCH_DIRS=(
     "."
     "$HOME/Téléchargements"
@@ -34,12 +34,12 @@ synchroniser_portfolio() {
     "$HOME/Bureau"
   )
 
-  # Ajoute le dossier Téléchargements Windows si Git Bash est utilisé
+  # Ajoute le dossier Downloads Windows sous Git Bash
   if [[ -n "${USERPROFILE:-}" ]]; then
     SEARCH_DIRS+=("$USERPROFILE/Downloads")
   fi
 
-  # Ajoute les dossiers Téléchargements Windows si WSL est utilisé
+  # Ajoute les dossiers Downloads Windows sous WSL
   for wsl_dir in /mnt/c/Users/*/Downloads; do
     if [[ -d "$wsl_dir" ]]; then
       SEARCH_DIRS+=("$wsl_dir")
@@ -56,7 +56,7 @@ synchroniser_portfolio() {
     fi
   done
 
-  # Si le nom exact n'est pas trouvé, cherche un fichier contenant "portfolio" (.zip)
+  # Si le nom exact n'est pas trouvé, cherche le fichier le plus récent contenant "portfolio"
   if [[ -z "$ZIP_PATH" ]]; then
     for dir in "${SEARCH_DIRS[@]}"; do
       [[ -d "$dir" ]] || continue
@@ -69,16 +69,16 @@ synchroniser_portfolio() {
     done
   fi
 
-  # Vérifie qu'une archive a bien été trouvée
+  # Arrête proprement si aucune archive n'est trouvée
   if [[ -z "$ZIP_PATH" ]]; then
-    echo "Erreur : fichier '$ZIP_EXACT' introuvable dans Téléchargements, Downloads, Bureau ou le dossier courant."
+    echo "Erreur : fichier '$ZIP_EXACT' introuvable dans Downloads, Téléchargements ou le dossier courant."
     rm -rf "$TMP_DIR"
     return 1
   fi
 
   echo "Archive trouvée : $ZIP_PATH"
 
-  # Vérifie que git est installé sur l'ordinateur
+  # Vérifie que git est installé sur la machine
   if ! command -v git >/dev/null 2>&1; then
     echo "Erreur : git n'est pas installé sur cet ordinateur."
     rm -rf "$TMP_DIR"
@@ -124,105 +124,113 @@ synchroniser_portfolio() {
     return 1
   fi
 
-  # Active nullglob temporairement pour inspecter sans erreur les dossiers extraits
+  # Active nullglob temporairement pour inspecter le contenu extrait sans erreur
   shopt -s nullglob
   local TOP_ITEMS=("$TMP_DIR"/*)
   shopt -u nullglob
 
-  # Détecte si l'archive contient un seul dossier englobant à sa racine
+  # Détecte si l'archive contient un unique dossier englobant à sa racine
   SRC_DIR="$TMP_DIR"
   if [[ ${#TOP_ITEMS[@]} -eq 1 && -d "${TOP_ITEMS[0]}" ]]; then
     SRC_DIR="${TOP_ITEMS[0]}"
   fi
 
-  echo "[3/5] Préparation du dépôt local ($REPO_DIR)..."
+  echo "[3/5] Synchronisation avec le dépôt existant ($REPO_DIR)..."
 
-  # Clone le dépôt GitHub s'il n'est pas encore présent localement
+  # Clone le dépôt s'il n'existe pas encore localement
   if [[ ! -d "$REPO_DIR/.git" ]]; then
     if ! git clone "$REPO_URL" "$REPO_DIR"; then
-      echo "Erreur : impossible de cloner $REPO_URL (vérifiez votre connexion ou vos accès GitHub)."
+      echo "Erreur : impossible de cloner $REPO_URL."
       rm -rf "$TMP_DIR"
       return 1
     fi
   fi
 
-  # Se place dans le dossier du dépôt local
+  # Entre dans le dossier du dépôt Git local
   if ! cd "$REPO_DIR"; then
-    echo "Erreur : impossible d'accéder au dossier $REPO_DIR."
+    echo "Erreur : impossible d'accéder à $REPO_DIR."
     rm -rf "$TMP_DIR"
     return 1
   fi
 
-  # S'assure que le dépôt distant origin pointe bien vers votre dépôt GitHub
+  # S'assure que origin pointe vers yameogo-portfolio
   if git remote get-url origin >/dev/null 2>&1; then
     git remote set-url origin "$REPO_URL"
   else
     git remote add origin "$REPO_URL"
   fi
 
-  # Récupère l'état du dépôt distant sans bloquer si le dépôt est vide
-  git fetch origin >/dev/null 2>&1 || true
+  # Récupère les dernières branches et commits depuis GitHub
+  if ! git fetch origin; then
+    echo "Erreur : impossible de contacter $REPO_URL."
+    rm -rf "$TMP_DIR"
+    return 1
+  fi
 
-  # Détecte le nom de la branche locale actuelle ou crée la branche main si le dépôt est vide
-  BRANCH="$(git branch --show-current 2>/dev/null || true)"
+  # Détecte automatiquement le vrai nom de la branche par défaut sur GitHub (ex : main ou principal)
+  BRANCH="$(git ls-remote --symref origin HEAD 2>/dev/null | awk '/^ref:/ {sub("refs/heads/", "", $2); print $2; exit}')"
+  if [[ -z "$BRANCH" ]]; then
+    BRANCH="$(git branch --show-current 2>/dev/null || true)"
+  fi
   if [[ -z "$BRANCH" ]]; then
     BRANCH="main"
-    git checkout -b "$BRANCH" >/dev/null 2>&1 || git checkout "$BRANCH" >/dev/null 2>&1 || true
   fi
 
-  # Met à jour la branche locale avant d'appliquer le code du zip si la branche existe sur GitHub
-  if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
-    if ! git pull --rebase origin "$BRANCH"; then
-      echo "Erreur : conflit ou échec lors de la récupération depuis GitHub ($BRANCH)."
-      rm -rf "$TMP_DIR"
-      return 1
-    fi
-  fi
-
-  echo "[4/5] Copie des fichiers extraits vers le dépôt..."
-
-  # Remplace les fichiers du dépôt par ceux du zip en conservant uniquement .git
-  if command -v rsync >/dev/null 2>&1; then
-    rsync -a --delete --exclude='.git' "$SRC_DIR"/ "$REPO_DIR"/
+  # Se place sur la branche détectée et la met à jour avec les derniers commits distants
+  if git show-ref --verify --quiet "refs/heads/$BRANCH"; then
+    git checkout "$BRANCH" >/dev/null 2>&1
   else
-    find "$REPO_DIR" -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+    git checkout -b "$BRANCH" "origin/$BRANCH" >/dev/null 2>&1 || git checkout -b "$BRANCH"
+  fi
+
+  # Aligne exactement la branche locale sur origin/$BRANCH pour éviter tout conflit avant copie
+  git reset --hard "origin/$BRANCH" >/dev/null 2>&1 || true
+
+  echo "[4/5] Remplacement des fichiers tout en conservant .git et la licence..."
+
+  # Synchronise les fichiers extraits du zip tout en conservant .git et LICENCE
+  if command -v rsync >/dev/null 2>&1; then
+    rsync -a --delete --exclude='.git' --exclude='LICENCE' --exclude='LICENSE' "$SRC_DIR"/ "$REPO_DIR"/
+  else
+    find "$REPO_DIR" -mindepth 1 -maxdepth 1 ! -name '.git' ! -name 'LICENCE' ! -name 'LICENSE' -exec rm -rf {} +
     cp -a "$SRC_DIR"/. "$REPO_DIR"/
   fi
 
-  # Supprime le dossier temporaire devenu inutile
+  # Nettoie le dossier temporaire
   rm -rf "$TMP_DIR"
 
-  # Ajoute tous les changements dans l'index Git
+  # Indexe toutes les modifications (ajouts, mises à jour, suppressions d'anciens fichiers)
   git add -A
 
-  # Vérifie s'il y a des modifications à envoyer sur GitHub
+  # Vérifie s'il existe des différences par rapport aux 5 commits existants
   if [[ -z "$(git status --porcelain)" ]]; then
-    echo "Aucune différence détectée : le dépôt GitHub est déjà à jour."
+    echo "Aucune différence détectée : le dépôt GitHub est déjà synchronisé."
     return 0
   fi
 
-  echo "[5/5] Création du commit et envoi vers GitHub..."
+  echo "[5/5] Création du commit et envoi sur GitHub ($BRANCH)..."
 
-  # Crée le commit avec la date et l'heure
-  if ! git commit -m "Synchronisation du portfolio ($(date '+%Y-%m-%d %H:%M'))"; then
-    echo "Erreur lors de la création du commit (vérifiez git config user.name et user.email)."
+  # Enregistre le commit de mise à jour
+  if ! git commit -m "Mise à jour du portfolio ($(date '+%Y-%m-%d %H:%M'))"; then
+    echo "Erreur lors du commit (vérifiez git config user.name et user.email)."
     return 1
   fi
 
-  # Pousse les modifications vers votre dépôt GitHub
+  # Envoie le nouveau commit vers la branche distante sur GitHub
   if ! git push -u origin "$BRANCH"; then
-    echo "Erreur lors de l'envoi vers GitHub (authentification requise ou refusée)."
+    echo "Erreur lors du push vers GitHub (vérifiez votre authentification)."
     return 1
   fi
 
-  # Affiche la confirmation finale
-  echo "Succès : le code a été synchronisé sur $REPO_URL (branche $BRANCH)."
+  # Confirme la synchronisation et l'URL de déploiement GitHub Pages
+  echo "Succès : dépôt $REPO_URL ($BRANCH) mis à jour."
+  echo "Déploiement automatique disponible sur : https://dryame.github.io/yameogo-portfolio/"
 }
 
-# Exécute la fonction sans fermer le terminal appelant
+# Exécute la fonction sans fermer votre terminal
 synchroniser_portfolio
 
-# Garde la fenêtre ouverte si le script est lancé par double-clic sur un fichier
+# Garde la fenêtre ouverte si le script est exécuté directement comme fichier
 if [[ -t 0 && "${BASH_SOURCE[0]:-}" == "${0:-}" ]]; then
   read -r -p "Appuyez sur Entrée pour terminer..."
 fi
