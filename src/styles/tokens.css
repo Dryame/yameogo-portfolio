@@ -1,28 +1,31 @@
-/* ==========================================================================
-   TOKENS — Variables globales de thème et typographie (Times New Roman)
-   ========================================================================== */
+/* Variables de couleurs et typographie */
 
 :root {
-  /* Couleurs de base (mode clair) */
-  --bg: #ffffff;
-  --soft: #efece4;
-  --ink: #181d27;
-  --mute: #3d4556;
-  --sun: #ffd500;
+  /* Surfaces principales (alternance sombre / clair) */
+  --bg-dark: #0d0e12;
+  --surface-dark: #15171e;
+  --surface-dark-elevated: #1d2029;
+  --bg-light: #f5f5f7;
+  --surface-light: #ffffff;
 
-  /* Typographie Times New Roman */
+  /* Encres & contrastes */
+  --ink-dark: #111216;
+  --ink-muted: #4b5563;
+  --ink-light: #f8fafc;
+  --ink-light-muted: #a1a1aa;
+
+  /* Couleur d'accentuation orange */
+  --accent: #ff6a00;
+  --accent-hover: #ea580c;
+  --accent-soft: rgba(255, 106, 0, 0.14);
+
+  /* Compatibilité base */
+  --bg: var(--bg-dark);
+  --ink: var(--ink-light);
+
+  /* Typographie */
   --font-display: "Times New Roman", Times, Georgia, serif;
   --font-body: "Times New Roman", Times, Georgia, serif;
 
-  color-scheme: light;
-}
-
-/* Couleurs de base (mode sombre) */
-:root.dark {
-  --bg: #0b0d11;
-  --soft: #1e2432;
-  --ink: #f8fafc;
-  --mute: #cbd5e1;
-
-  color-scheme: dark;
+  color-scheme: dark light;
 }

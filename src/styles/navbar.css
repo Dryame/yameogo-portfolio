@@ -1,22 +1,12 @@
-/* ==========================================================================
-   NAVIGATION — En-tête fixe blanc (mode clair) ou sombre (mode sombre)
-   avec ligne inférieure jaune, onglets textuels noirs sans icônes
-   ========================================================================== */
+/* Barre de navigation */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(255, 255, 255, 0.96);
+  background-color: rgba(13, 14, 18, 0.94);
   backdrop-filter: blur(12px);
-  border-bottom: 1.5px solid #ffd500;
-  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
-  transition: background-color 180ms ease, box-shadow 180ms ease;
-}
-
-:root.dark .site-header {
-  background-color: rgba(10, 12, 17, 0.96);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .site-header-inner {

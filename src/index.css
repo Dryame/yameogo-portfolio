@@ -1,10 +1,4 @@
-/* ==========================================================================
-   FEUILLE DE STYLE PRINCIPALE — Portfolio Idrissa Yaméogo
-   Ordre d'importation :
-   1. Tailwind CSS v4 et variante sombre personnalisée
-   2. Variables de design (tokens) et base typographique (Times New Roman)
-   3. Feuilles dédiées section par section
-   ========================================================================== */
+/* Feuille de style principale du portfolio */
 
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));

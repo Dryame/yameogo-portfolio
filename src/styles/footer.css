@@ -1,29 +1,14 @@
-/* ==========================================================================
-   PIED DE PAGE — Bande supérieure sombre avec accents jaunes, et bande
-   inférieure en arrière-plan blanc (mode clair) ou sombre (mode sombre)
-   ========================================================================== */
+/* Pied de page */
 
 .site-footer {
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.045), transparent 46%),
-    linear-gradient(155deg, #0b0d11 0%, #14171f 55%, #0e1016 100%);
+  background-color: #090a0d;
   color: #ffffff;
-  border-top: 2px solid #ffd500;
-}
-
-:root.dark .site-footer {
-  background: linear-gradient(155deg, #06080b 0%, #0d1017 55%, #080a0f 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .footer-bottom-band {
-  background-color: #ffffff;
-  color: #090b0f;
-  border-top: 2px solid #ffd500;
-}
-
-:root.dark .footer-bottom-band {
-  background-color: #07090d;
-  color: #e2e8f0;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #07080a;
 }

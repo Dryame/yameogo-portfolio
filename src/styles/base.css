@@ -1,26 +1,23 @@
-/* ==========================================================================
-   BASE — Règles globales, typographie Times New Roman lisible et accessibilité
-   ========================================================================== */
+/* Règles de base et typographie */
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
     font-family: var(--font-body);
     font-size: 16px;
-    background-color: var(--bg);
-    color: var(--ink);
+    background-color: var(--bg-dark);
+    color: var(--ink-light);
   }
 
   body {
     margin: 0;
-    background-color: var(--bg);
-    color: var(--ink);
+    background-color: var(--bg-dark);
+    color: var(--ink-light);
     font-family: var(--font-body);
-    font-size: 1.05rem;
-    line-height: 1.65;
+    font-size: 1.04rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    transition: background-color 180ms ease, color 180ms ease;
   }
 
   h1,
@@ -39,11 +36,11 @@
   h3,
   h4 {
     text-wrap: balance;
-    line-height: 1.18;
+    line-height: 1.15;
   }
 
   :focus-visible {
-    outline: 3px solid var(--sun);
+    outline: 2.5px solid var(--accent);
     outline-offset: 3px;
   }
 

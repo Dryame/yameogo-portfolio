@@ -2,7 +2,8 @@ node_modules/
 build/
 dist/
 coverage/
+.aistudio/
 .DS_Store
 *.log
 .env*
-.vscode/
+!.env.example

@@ -1,37 +1,19 @@
-/**
- * ============================================================================
- * COMPOSANT RACINE — Application Portfolio
- * Gère la synchronisation du thème (clair/sombre) et le suivi de la section
- * active lors du défilement pour alimenter la barre de navigation.
- * ============================================================================
- */
+/* Composant principal du portfolio */
 
 import { useEffect, useState } from 'react';
 import { Navbar } from './composants/Navbar';
 import { Hero } from './composants/Hero';
 import { Profile } from './composants/Profile';
-import { Projects } from './composants/Projects';
 import { Skills } from './composants/Skills';
+import { Projects } from './composants/Projects';
 import { Timeline } from './composants/Timeline';
 import { Contact } from './composants/Contact';
 import { Footer } from './composants/Footer';
 
-const SECTION_IDS = ['accueil', 'profil', 'projets', 'competences', 'parcours', 'contact'];
-const THEME_STORAGE_KEY = 'portfolio-theme';
+const SECTION_IDS = ['accueil', 'profil', 'competences', 'projets', 'parcours', 'contact'];
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState<string>('profil');
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
-  });
-
-  /* Applique la classe .dark sur <html> et sauvegarde la préférence utilisateur */
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle('dark', isDark);
-    window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
-  }, [isDark]);
+  const [activeSection, setActiveSection] = useState<string>('accueil');
 
   /* Détecte automatiquement la section visible dans la fenêtre de lecture */
   useEffect(() => {
@@ -44,7 +26,7 @@ export default function App() {
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setActiveSection(entry.target.id === 'accueil' ? 'profil' : entry.target.id);
+            setActiveSection(entry.target.id);
           }
         }
       },
@@ -56,22 +38,25 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)]">
-      <Navbar
-        activeSection={activeSection}
-        isDark={isDark}
-        onToggleTheme={() => setIsDark((prev) => !prev)}
-      />
+    <div className="min-h-screen flex flex-col bg-[#0D0E12] text-[#F8FAFC]">
+      <Navbar activeSection={activeSection} />
 
       <main className="flex-1">
+        {/* 1. Accueil (Sombre) */}
         <Hero />
+        {/* 2. Profil (Clair) */}
         <Profile />
-        <Projects />
+        {/* 3. Compétences (Sombre) + Technologies (Clair) */}
         <Skills />
+        {/* 4. Projets (Sombre) */}
+        <Projects />
+        {/* 5. Parcours & Certificats (Clair) */}
         <Timeline />
+        {/* 6. Contact (Sombre) */}
         <Contact />
       </main>
 
+      {/* 7. Pied de page (Sombre) */}
       <Footer />
     </div>
   );

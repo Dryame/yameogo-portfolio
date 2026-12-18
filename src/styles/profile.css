@@ -1,48 +1,32 @@
-/* ==========================================================================
-   PROFIL — Arrière-plan de section blanc pur avec titres noirs, et
-   cartes/champs sombres (#14171f) à texte blanc haute lisibilité
-   ========================================================================== */
+/* Section Profil */
 
 .profile-section {
   position: relative;
   overflow: hidden;
-  background-color: #ffffff;
-  color: #090b0f;
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
-  transition: background-color 200ms ease, color 200ms ease;
+  background-color: #f5f5f7;
+  color: #111216;
 }
 
-:root.dark .profile-section {
-  background: radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.045), transparent 44%),
-    linear-gradient(155deg, #0b0d11 0%, #14171f 55%, #0e1016 100%);
-  color: #ffffff;
-  border-top-color: rgba(255, 255, 255, 0.08);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
-}
-
-.profile-card {
-  background-color: #14171f;
-  border: 1.5px solid #0f172a;
-  border-radius: 18px;
+.profile-photo-card {
+  position: relative;
+  border-radius: 20px;
   overflow: hidden;
-  color: #ffffff;
-  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
-  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  background-color: #ffffff;
+  border: 1px solid rgba(17, 18, 22, 0.1);
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.1);
 }
 
-:root.dark .profile-card {
-  background-color: #181c26;
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+.profile-pillar-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(17, 18, 22, 0.08);
+  border-radius: 14px;
+  color: #111216;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+  transition: transform 170ms ease, border-color 170ms ease, box-shadow 170ms ease;
 }
 
-.profile-card:hover {
-  border-color: #ffd500;
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
-}
-
-.profile-card-header {
-  background-color: #1c202b;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+.profile-pillar-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 106, 0, 0.55);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
 }
