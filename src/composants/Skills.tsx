@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { SKILL_GROUPS } from '../donnees/portfolio';
+import { TechIcon } from './TechIcons';
 
 type LayerFilter = 'all' | 'sec' | 'web' | 'data';
 
@@ -41,15 +42,15 @@ const LAYER_TABS: Array<{ id: LayerFilter; label: string }> = [
 ];
 
 const CORE_TECH_TILES = [
-  { name: 'Java', role: 'Backend', code: 'JV', accent: '#EA580C' },
-  { name: 'Spring Boot', role: 'Framework Java', code: 'SB', accent: '#16A34A' },
-  { name: 'Python', role: 'Scripting & Data', code: 'PY', accent: '#2563EB' },
-  { name: 'FastAPI', role: 'API Python', code: 'FA', accent: '#059669' },
-  { name: 'Angular', role: 'Frontend', code: 'NG', accent: '#DC2626' },
-  { name: 'TypeScript', role: 'Web typé', code: 'TS', accent: '#1D4ED8' },
-  { name: 'PostgreSQL', role: 'Base SQL', code: 'PG', accent: '#0F766E' },
-  { name: 'Docker', role: 'Conteneurs', code: 'DK', accent: '#0284C7' },
-  { name: 'Git & GitHub', role: 'Versioning', code: 'GH', accent: '#111216' },
+  { name: 'Java', role: 'Backend' },
+  { name: 'Spring Boot', role: 'Framework Java' },
+  { name: 'Python', role: 'Scripting & Data' },
+  { name: 'FastAPI', role: 'API Python' },
+  { name: 'Angular', role: 'Frontend' },
+  { name: 'TypeScript', role: 'Web typé' },
+  { name: 'PostgreSQL', role: 'Base SQL' },
+  { name: 'Docker', role: 'Conteneurs' },
+  { name: 'Git & GitHub', role: 'Versioning' },
 ];
 
 export function Skills() {
@@ -189,15 +190,9 @@ export function Skills() {
             {CORE_TECH_TILES.map((tech) => (
               <div
                 key={tech.name}
-                className="tech-stack-tile p-3 flex flex-col items-center justify-center gap-2 text-center"
+                className="tech-stack-tile p-3.5 sm:p-4 flex flex-col items-center justify-center gap-2.5 text-center"
               >
-                <span
-                  aria-hidden="true"
-                  className="w-9 h-9 rounded-lg flex items-center justify-center font-display font-bold text-xs text-white"
-                  style={{ backgroundColor: tech.accent }}
-                >
-                  {tech.code}
-                </span>
+                <TechIcon id={tech.name} />
                 <div>
                   <span className="block text-xs font-bold text-[#111216] leading-tight">
                     {tech.name}

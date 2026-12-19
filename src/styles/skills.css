@@ -14,7 +14,7 @@
 }
 
 .skill-specialty-card {
-  background: linear-gradient(135deg, #171923 0%, #1c1613 100%);
+  background-color: #15171e;
   border: 1px solid rgba(255, 106, 0, 0.4);
   border-radius: 16px;
   color: #ffffff;

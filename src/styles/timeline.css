@@ -1,4 +1,4 @@
-/* Parcours et certificats (fond clair #F5F5F7, format compact et lisible) */
+/* Section Parcours et certificats */
 
 .timeline-section {
   position: relative;
@@ -9,75 +9,39 @@
 
 .timeline-toolbar-light {
   background-color: #ffffff;
-  border: 1px solid rgba(17, 18, 22, 0.09);
+  border: 1px solid rgba(17, 18, 22, 0.1);
   border-radius: 10px;
 }
 
 .timeline-panel-white {
   background-color: #ffffff;
   border: 1px solid rgba(17, 18, 22, 0.08);
-  border-radius: 14px;
+  border-top: 3px solid #ff6a00;
+  border-radius: 12px;
   color: #111216;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
 }
 
-.timeline-rail {
+.timeline-row {
   position: relative;
-  padding-left: 1.35rem;
+  transition: background-color 150ms ease;
 }
 
-.timeline-rail::before {
-  content: "";
-  position: absolute;
-  left: 0.25rem;
-  top: 0.65rem;
-  bottom: 0.65rem;
-  width: 2px;
-  background-color: rgba(17, 18, 22, 0.12);
-}
-
-.timeline-node {
-  position: relative;
-}
-
-.timeline-node::before {
-  content: "";
-  position: absolute;
-  left: -1.35rem;
-  top: 1.05rem;
-  width: 0.625rem;
-  height: 0.625rem;
-  border-radius: 9999px;
-  background-color: #ff6a00;
-  border: 2px solid #ffffff;
-  box-shadow: 0 0 0 2px rgba(255, 106, 0, 0.22);
-  z-index: 1;
-}
-
-.timeline-card {
+.timeline-row:hover {
   background-color: #fafafa;
-  border: 1px solid rgba(17, 18, 22, 0.08);
-  border-radius: 10px;
-  color: #111216;
-  transition: border-color 150ms ease, background-color 150ms ease;
-}
-
-.timeline-card:hover {
-  background-color: #ffffff;
-  border-color: rgba(255, 106, 0, 0.5);
 }
 
 .credential-white-card {
   background-color: #ffffff;
   border: 1px solid rgba(17, 18, 22, 0.09);
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
   color: #111216;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .credential-white-card:hover {
-  border-color: rgba(255, 106, 0, 0.55);
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+  border-color: rgba(255, 106, 0, 0.6);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
 }

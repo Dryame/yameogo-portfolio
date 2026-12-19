@@ -12,39 +12,27 @@ export function Profile() {
   return (
     <section id="profil" className="profile-section py-14 sm:py-18">
       <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-[400px_1fr] gap-10 lg:gap-14 items-center">
-        <div className="relative pb-4 pl-4">
-          <div
-            aria-hidden="true"
-            className="absolute bottom-0 left-0 w-24 h-24 bg-[#FF6A00]"
-            style={{ clipPath: 'polygon(0 0, 0 100%, 100% 100%)' }}
-          />
-          <figure className="profile-photo-card relative z-10 m-0 aspect-[4/4.3]">
-            <ResilientImage
-              src={PROFILE.speakingImage}
-              alt={PROFILE.speakingAlt}
-              width={900}
-              height={968}
-              className="w-full h-full object-cover object-[50%_10%]"
-              fallbackLabel={PROFILE.speakingTitle}
-            />
+        <div className="flex flex-col items-center">
+          <div className="relative pb-4 pl-4 w-full">
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-[#0D0E12]/95 via-[#0D0E12]/55 to-transparent pointer-events-none"
+              className="absolute bottom-0 left-0 w-24 h-24 bg-[#FF6A00]"
+              style={{ clipPath: 'polygon(0 0, 0 100%, 100% 100%)' }}
             />
-            <figcaption className="absolute left-5 right-5 bottom-4 flex items-end justify-between gap-3 text-white">
-              <div>
-                <strong className="block font-display font-bold text-lg leading-snug">
-                  {PROFILE.speakingTitle}
-                </strong>
-                <span className="text-sm text-[#E5E7EB]">
-                  {PROFILE.speakingSubtitle}
-                </span>
-              </div>
-              <span className="text-xs font-bold text-[#FF6A00] shrink-0">
-                EPO
-              </span>
-            </figcaption>
-          </figure>
+            <figure className="profile-photo-card relative z-10 m-0 aspect-[4/4.3]">
+              <ResilientImage
+                src={PROFILE.speakingImage}
+                alt={PROFILE.speakingAlt}
+                width={900}
+                height={968}
+                className="w-full h-full object-cover object-[50%_10%]"
+                fallbackLabel="Sortie d’étude à CIMAF, Bobo-Dioulasso"
+              />
+            </figure>
+          </div>
+          <p className="m-0 mt-3 text-sm font-medium text-[#4B5563] text-center">
+            Sortie d’étude à CIMAF, Bobo-Dioulasso
+          </p>
         </div>
 
         <div className="flex flex-col items-start">

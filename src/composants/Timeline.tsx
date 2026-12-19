@@ -1,4 +1,4 @@
-/* Section Parcours et Certificats (format compact sur fond clair #F5F5F7) */
+/* Section Parcours et certificats */
 
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
@@ -18,59 +18,47 @@ const KIND_LABELS: Record<TimelineEntry['kind'], string> = {
   exp: 'Expérience',
 };
 
-function TimelineCard({
-  entry,
-  withNode = true,
-}: {
-  entry: TimelineEntry;
-  withNode?: boolean;
-}) {
+function TimelineRow({ entry }: { entry: TimelineEntry }) {
   const summaryLine = entry.tasks?.[0];
 
   return (
-    <article
-      className={`${
-        withNode ? 'timeline-node ' : ''
-      }timeline-card px-3.5 py-2.5`}
-    >
-      <div className="flex items-start justify-between gap-2.5">
-        <div className="flex items-center gap-2.5 min-w-0">
-          {entry.logo && (
-            <div
-              className="shrink-0 w-9 h-9 p-1 bg-white rounded-lg border border-black/10 flex items-center justify-center"
-              title={entry.org}
-            >
-              <ResilientImage
-                src={entry.logo}
-                alt={entry.org}
-                width={36}
-                height={36}
-                className="w-full h-full object-contain"
-                fallbackLabel={entry.org}
-              />
-            </div>
-          )}
+    <article className="timeline-row px-5 py-4 flex items-start gap-3.5">
+      {entry.logo && (
+        <div
+          className="shrink-0 w-10 h-10 p-1.5 bg-[#F5F5F7] rounded-lg border border-black/8 flex items-center justify-center mt-0.5"
+          title={entry.org}
+        >
+          <ResilientImage
+            src={entry.logo}
+            alt={entry.org}
+            width={40}
+            height={40}
+            className="w-full h-full object-contain"
+            fallbackLabel={entry.org}
+          />
+        </div>
+      )}
 
-          <div className="min-w-0">
-            <h4 className="font-display font-bold text-[0.94rem] text-[#111216] m-0 leading-snug">
-              {entry.title}
-            </h4>
-            <p className="m-0 text-xs font-medium text-[#4B5563] truncate">
-              {entry.org}
-            </p>
-          </div>
+      <div className="flex-1 min-w-0">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-3">
+          <h4 className="font-display font-bold text-[0.98rem] text-[#111216] m-0 leading-snug">
+            {entry.title}
+          </h4>
+          <span className="shrink-0 text-xs font-bold text-[#FF6A00] tabular-nums whitespace-nowrap">
+            {entry.date}
+          </span>
         </div>
 
-        <span className="shrink-0 text-xs font-bold text-[#FF6A00] tabular-nums whitespace-nowrap pt-0.5">
-          {entry.date}
-        </span>
-      </div>
-
-      {summaryLine && (
-        <p className="m-0 mt-1.5 text-xs text-[#374151] leading-snug">
-          {summaryLine}
+        <p className="m-0 mt-0.5 text-xs font-semibold text-[#4B5563]">
+          {entry.org}
         </p>
-      )}
+
+        {summaryLine && (
+          <p className="m-0 mt-1.5 text-xs sm:text-[0.82rem] text-[#374151] leading-relaxed">
+            {summaryLine}
+          </p>
+        )}
+      </div>
     </article>
   );
 }
@@ -120,12 +108,14 @@ export function Timeline() {
   };
 
   return (
-    <section id="parcours" className="timeline-section py-10 sm:py-14">
+    <section id="parcours" className="timeline-section py-12 sm:py-16">
       <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
-          <h2 className="font-display font-bold text-[clamp(1.75rem,3vw,2.35rem)] tracking-[-0.02em] text-[#111216] m-0">
-            Parcours et certificats
-          </h2>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
+          <div>
+            <h2 className="font-display font-bold text-[clamp(1.75rem,3vw,2.4rem)] tracking-[-0.02em] text-[#111216] m-0">
+              Parcours et certificats
+            </h2>
+          </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <div
@@ -182,7 +172,7 @@ export function Timeline() {
                       : 'text-[#374151] hover:text-[#111216] hover:bg-[#F5F5F7]'
                   }`}
                 >
-                  Chronologie
+                  Détail
                 </button>
                 <button
                   type="button"
@@ -201,38 +191,38 @@ export function Timeline() {
           </div>
         </div>
 
-        <div className="space-y-6">
+        <div className="space-y-7">
           {activeTab !== 'cert' && (
             <>
               {viewMode === 'timeline' && (
                 <div
-                  className={`grid grid-cols-1 gap-4 items-stretch ${
+                  className={`grid grid-cols-1 gap-5 items-stretch ${
                     activeTab === 'all' ? 'lg:grid-cols-2' : 'grid-cols-1'
                   }`}
                 >
                   {(activeTab === 'all' || activeTab === 'exp') && (
-                    <div className="timeline-panel-white p-4 sm:p-5 flex flex-col">
-                      <div className="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-black/8">
-                        <h3 className="font-display font-bold text-lg text-[#111216] m-0">
+                    <div className="timeline-panel-white flex flex-col overflow-hidden">
+                      <div className="px-5 py-3.5 bg-[#FAFAFA] border-b border-black/8 flex items-center justify-between gap-2">
+                        <h3 className="font-display font-bold text-base sm:text-lg text-[#111216] m-0">
                           Expériences
                         </h3>
                         <span className="text-xs font-bold text-[#6B7280] tabular-nums">
-                          {expEntries.length} expériences
+                          {expEntries.length} postes
                         </span>
                       </div>
 
-                      <div className="timeline-rail space-y-2.5 flex-1">
+                      <div className="divide-y divide-black/7 flex-1">
                         {expEntries.map((entry) => (
-                          <TimelineCard key={entry.id} entry={entry} />
+                          <TimelineRow key={entry.id} entry={entry} />
                         ))}
                       </div>
                     </div>
                   )}
 
                   {(activeTab === 'all' || activeTab === 'edu') && (
-                    <div className="timeline-panel-white p-4 sm:p-5 flex flex-col">
-                      <div className="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-black/8">
-                        <h3 className="font-display font-bold text-lg text-[#111216] m-0">
+                    <div className="timeline-panel-white flex flex-col overflow-hidden">
+                      <div className="px-5 py-3.5 bg-[#FAFAFA] border-b border-black/8 flex items-center justify-between gap-2">
+                        <h3 className="font-display font-bold text-base sm:text-lg text-[#111216] m-0">
                           Formation
                         </h3>
                         <span className="text-xs font-bold text-[#6B7280] tabular-nums">
@@ -240,9 +230,9 @@ export function Timeline() {
                         </span>
                       </div>
 
-                      <div className="timeline-rail space-y-2.5 flex-1">
+                      <div className="divide-y divide-black/7 flex-1">
                         {eduEntries.map((entry) => (
-                          <TimelineCard key={entry.id} entry={entry} />
+                          <TimelineRow key={entry.id} entry={entry} />
                         ))}
                       </div>
                     </div>
@@ -252,7 +242,7 @@ export function Timeline() {
 
               {viewMode === 'ledger' && (
                 <div className="timeline-panel-white overflow-hidden">
-                  <div className="hidden md:grid grid-cols-[120px_1.2fr_1.1fr_100px] gap-3 px-5 py-3 bg-[#111216] text-xs font-display font-bold text-[#FF6A00]">
+                  <div className="hidden md:grid grid-cols-[125px_1.2fr_1.1fr_100px] gap-3 px-5 py-3 bg-[#111216] text-xs font-display font-bold text-[#FF6A00]">
                     <span>Période</span>
                     <span>Intitulé</span>
                     <span>Établissement</span>
@@ -263,7 +253,7 @@ export function Timeline() {
                     {visibleLedgerEntries.map((entry) => (
                       <div
                         key={entry.id}
-                        className="grid grid-cols-1 md:grid-cols-[120px_1.2fr_1.1fr_100px] gap-1 md:gap-3 items-center px-5 py-3 hover:bg-[#F9FAFB] transition-colors"
+                        className="grid grid-cols-1 md:grid-cols-[125px_1.2fr_1.1fr_100px] gap-1 md:gap-3 items-center px-5 py-3 hover:bg-[#FAFAFA] transition-colors"
                       >
                         <span className="text-xs font-bold text-[#FF6A00] tabular-nums">
                           {entry.date}
@@ -298,18 +288,18 @@ export function Timeline() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {CERTIFICATIONS.map((cert) => (
                   <article
                     key={cert.id}
-                    className="credential-white-card p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4"
+                    className="credential-white-card flex flex-col sm:flex-row items-stretch"
                   >
                     {cert.previewImage && (
                       <button
                         type="button"
                         onClick={() => setSelectedCert(cert)}
                         aria-label={`Agrandir ${cert.title}`}
-                        className="group relative w-24 h-18 sm:w-28 sm:h-20 rounded-lg overflow-hidden bg-[#111216] border border-black/10 shrink-0 cursor-pointer p-1 flex items-center justify-center"
+                        className="group relative w-full sm:w-44 h-40 sm:h-auto bg-[#111216] border-b sm:border-b-0 sm:border-r border-black/8 shrink-0 cursor-pointer p-2.5 flex items-center justify-center overflow-hidden"
                       >
                         <ResilientImage
                           src={cert.previewImage}
@@ -320,31 +310,33 @@ export function Timeline() {
                       </button>
                     )}
 
-                    <div className="flex-1 min-w-0 flex flex-col gap-1">
-                      <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
-                        <span className="text-[#FF6A00]">{cert.kind}</span>
-                        <span className="text-[#6B7280] tabular-nums">{cert.date}</span>
+                    <div className="flex-1 min-w-0 p-4 sm:p-5 flex flex-col justify-between gap-3">
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between gap-2 text-xs font-bold">
+                          <span className="text-[#FF6A00]">{cert.kind}</span>
+                          <span className="text-[#6B7280] tabular-nums">{cert.date}</span>
+                        </div>
+
+                        <h4 className="font-display font-bold text-base text-[#111216] m-0 leading-snug">
+                          {cert.title}
+                        </h4>
+
+                        <p className="m-0 text-xs sm:text-[0.82rem] text-[#4B5563] leading-relaxed">
+                          {cert.summary}
+                        </p>
                       </div>
 
-                      <h4 className="font-display font-bold text-[0.95rem] text-[#111216] m-0 leading-snug line-clamp-1">
-                        {cert.title}
-                      </h4>
-
-                      <p className="m-0 text-xs text-[#4B5563] leading-snug line-clamp-2">
-                        {cert.summary}
-                      </p>
-
-                      <div className="pt-1.5 flex items-center justify-between gap-2">
-                        <span className="text-xs font-medium text-[#111216] truncate">
+                      <div className="pt-2.5 border-t border-black/8 flex items-center justify-between gap-3">
+                        <span className="text-xs font-semibold text-[#111216] truncate">
                           {cert.issuer}
                         </span>
 
                         <button
                           type="button"
                           onClick={() => setSelectedCert(cert)}
-                          className="px-2.5 py-1 rounded-md bg-[#111216] text-white text-xs font-bold hover:bg-[#FF6A00] hover:text-[#0D0E12] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                          className="px-3 py-1.5 rounded-md bg-[#111216] text-white text-xs font-bold hover:bg-[#FF6A00] hover:text-[#0D0E12] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                         >
-                          Voir
+                          Consulter
                         </button>
                       </div>
                     </div>

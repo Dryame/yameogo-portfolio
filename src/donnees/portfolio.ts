@@ -145,6 +145,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'TP-CRYPTOGRAPHY',
     type: 'Cryptographie & PKI',
     image: mediaUrl('medias/projets/tp-cryptography.svg'),
+    imageFit: 'contain',
     imagePosition: 'center center',
     imageBg: '#11131A',
     link: repoUrl('TP-CRYPTOGRAPHY'),

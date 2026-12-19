@@ -40,10 +40,6 @@ export function Hero() {
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 pb-10 sm:pb-14 grid grid-cols-1 lg:grid-cols-[1.12fr_0.88fr] gap-10 lg:gap-12 items-center">
         <div className="flex flex-col items-start">
-          <p className="m-0 mb-3 text-sm font-bold text-[#FF6A00]">
-            Élève ingénieur en génie informatique
-          </p>
-
           <h1 className="font-display font-bold tracking-[-0.02em] leading-[1.04] m-0 text-[clamp(2.6rem,5.4vw,4.35rem)]">
             <span className="block text-white">{PROFILE.firstName}</span>
             <span className="block text-[#FF6A00] mt-1">{PROFILE.lastName}</span>

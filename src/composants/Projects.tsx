@@ -1,4 +1,4 @@
-/* Section Projets */
+/* Section Projets (cartes compactes) */
 
 import { useRef, useState } from 'react';
 import { ArrowUpRight, Lock } from 'lucide-react';
@@ -48,10 +48,10 @@ export function Projects() {
   };
 
   return (
-    <section id="projets" className="projects-section py-14 sm:py-18">
+    <section id="projets" className="projects-section py-10 sm:py-14">
       <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
-        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 mb-8">
-          <h2 className="font-display font-bold text-[clamp(1.85rem,3.4vw,2.55rem)] tracking-[-0.02em] text-white m-0">
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 mb-6">
+          <h2 className="font-display font-bold text-[clamp(1.75rem,3vw,2.35rem)] tracking-[-0.02em] text-white m-0">
             Projets réalisés
           </h2>
 
@@ -75,7 +75,7 @@ export function Projects() {
                     tabIndex={isSelected ? 0 : -1}
                     onClick={() => setActiveTab(tab.id)}
                     onKeyDown={(e) => handleTabKeyDown(e, index)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-display font-bold text-xs sm:text-sm whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-display font-bold text-xs sm:text-sm whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 ${
                       isSelected
                         ? 'bg-[#FF6A00] text-[#0D0E12]'
                         : 'text-[#CBD5E1] hover:text-white hover:bg-white/5'
@@ -103,7 +103,7 @@ export function Projects() {
                 type="button"
                 onClick={() => setViewMode('bento')}
                 aria-pressed={viewMode === 'bento'}
-                className={`px-3 py-1.5 rounded-md text-xs sm:text-sm font-display font-bold cursor-pointer transition-colors ${
+                className={`px-3 py-1 rounded-md text-xs sm:text-sm font-display font-bold cursor-pointer transition-colors ${
                   viewMode === 'bento'
                     ? 'bg-[#FF6A00] text-[#0D0E12]'
                     : 'text-[#CBD5E1] hover:text-white hover:bg-white/5'
@@ -115,7 +115,7 @@ export function Projects() {
                 type="button"
                 onClick={() => setViewMode('index')}
                 aria-pressed={viewMode === 'index'}
-                className={`px-3 py-1.5 rounded-md text-xs sm:text-sm font-display font-bold cursor-pointer transition-colors ${
+                className={`px-3 py-1 rounded-md text-xs sm:text-sm font-display font-bold cursor-pointer transition-colors ${
                   viewMode === 'index'
                     ? 'bg-[#FF6A00] text-[#0D0E12]'
                     : 'text-[#CBD5E1] hover:text-white hover:bg-white/5'
@@ -130,7 +130,7 @@ export function Projects() {
         {viewMode === 'bento' && (
           <div
             role="tabpanel"
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
           >
             {visibleProjects.map((project) => (
               <article
@@ -138,7 +138,7 @@ export function Projects() {
                 className="project-card-dark group flex flex-col justify-between"
               >
                 <div
-                  className="relative overflow-hidden h-44 sm:h-48 border-b border-white/8"
+                  className="relative overflow-hidden h-32 sm:h-36 border-b border-white/8"
                   style={{
                     backgroundColor: project.imageBg || '#1B1D23',
                   }}
@@ -148,7 +148,7 @@ export function Projects() {
                     alt={project.title}
                     className={`w-full h-full transition-transform duration-300 ease-out group-hover:scale-[1.03] ${
                       project.imageFit === 'contain'
-                        ? 'object-contain p-3'
+                        ? 'object-contain p-1.5'
                         : 'object-cover'
                     }`}
                     style={
@@ -160,27 +160,27 @@ export function Projects() {
                   />
                 </div>
 
-                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2 text-xs text-[#A1A1AA]">
+                <div className="p-3.5 flex-1 flex flex-col justify-between gap-2.5">
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2 text-[11px] text-[#A1A1AA]">
                       <span className="font-bold text-[#FF6A00]">
                         {PROJECT_CATEGORIES[project.category]}
                       </span>
-                      <span>{project.type}</span>
+                      <span className="truncate">{project.type}</span>
                     </div>
 
                     <div>
-                      <h3 className="font-display font-bold text-xl text-white mb-1.5 leading-snug">
+                      <h3 className="font-display font-bold text-[1rem] text-white mb-1 leading-snug">
                         {project.title}
                       </h3>
-                      <p className="m-0 text-sm text-[#CBD5E1] leading-relaxed">
+                      <p className="m-0 text-xs text-[#CBD5E1] leading-snug line-clamp-2">
                         {project.text}
                       </p>
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-white/8 flex items-center justify-between gap-3">
-                    <span className="text-xs font-medium text-[#9CA3AF] truncate">
+                  <div className="pt-2.5 border-t border-white/8 flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-medium text-[#9CA3AF] truncate">
                       {project.stack.join(' · ')}
                     </span>
 
@@ -190,13 +190,13 @@ export function Projects() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Ouvrir le dépôt ${project.title}`}
-                        className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#FF6A00] no-underline hover:text-white transition-colors whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-0.5 text-xs font-bold text-[#FF6A00] no-underline hover:text-white transition-colors whitespace-nowrap shrink-0"
                       >
                         <span>Dépôt</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                       </a>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-[#9CA3AF] whitespace-nowrap shrink-0">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#9CA3AF] whitespace-nowrap shrink-0">
                         <Lock className="w-3 h-3" aria-hidden="true" />
                         <span>Privé</span>
                       </span>
@@ -210,7 +210,7 @@ export function Projects() {
 
         {viewMode === 'index' && (
           <div role="tabpanel" className="project-table-dark">
-            <div className="hidden md:grid grid-cols-[1.3fr_150px_1.2fr_140px] gap-4 px-5 py-3 bg-[#101218] border-b border-white/10 text-xs font-display font-bold text-[#FF6A00]">
+            <div className="hidden md:grid grid-cols-[1.3fr_150px_1.2fr_120px] gap-4 px-4 py-2.5 bg-[#101218] border-b border-white/10 text-xs font-display font-bold text-[#FF6A00]">
               <span>Solution</span>
               <span>Domaine</span>
               <span>Technologies</span>
@@ -221,13 +221,13 @@ export function Projects() {
               {visibleProjects.map((project) => (
                 <div
                   key={project.id}
-                  className="grid grid-cols-1 md:grid-cols-[1.3fr_150px_1.2fr_140px] gap-2 md:gap-4 items-center px-5 py-3.5 hover:bg-white/[0.03] transition-colors"
+                  className="grid grid-cols-1 md:grid-cols-[1.3fr_150px_1.2fr_120px] gap-1.5 md:gap-4 items-center px-4 py-2.5 hover:bg-white/[0.03] transition-colors"
                 >
                   <div className="min-w-0">
-                    <strong className="block font-display font-bold text-base text-white">
+                    <strong className="block font-display font-bold text-sm text-white">
                       {project.title}
                     </strong>
-                    <p className="m-0 text-xs sm:text-sm text-[#CBD5E1] truncate">
+                    <p className="m-0 text-xs text-[#CBD5E1] truncate">
                       {project.text}
                     </p>
                   </div>
@@ -247,10 +247,10 @@ export function Projects() {
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#FF6A00] no-underline hover:text-white transition-colors"
+                        className="inline-flex items-center gap-0.5 text-xs font-bold text-[#FF6A00] no-underline hover:text-white transition-colors"
                       >
                         <span>Dépôt</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                       </a>
                     ) : (
                       <span className="inline-flex items-center gap-1 text-xs font-bold text-[#9CA3AF]">
