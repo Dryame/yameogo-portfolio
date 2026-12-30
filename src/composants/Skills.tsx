@@ -1,208 +1,238 @@
-/* Section Domaines techniques et Pile technologique */
+/* Section Domaines et compétences (infographie reliée à un disque central) */
 
-import { useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { Code2, Server, ShieldCheck, Sigma, type LucideIcon } from 'lucide-react';
 import { SKILL_GROUPS } from '../donnees/portfolio';
-import { TechIcon } from './TechIcons';
 
-type LayerFilter = 'all' | 'sec' | 'web' | 'data';
+interface ConnectorLine {
+  id: string;
+  d: string;
+  dotX: number;
+  dotY: number;
+  active: boolean;
+}
 
-const GROUP_META: Record<
+const DOMAIN_META: Record<
   string,
   {
-    layer: Exclude<LayerFilter, 'all'>;
-    subtitle: string;
-    featured?: boolean;
+    icon: LucideIcon;
+    note?: string;
+    angleDeg: number;
   }
 > = {
   'Cybersécurité & Cryptographie': {
-    layer: 'sec',
-    subtitle:
-      'Chiffrement authentifié, dérivation de clés, infrastructure PKI OpenSSL, canaux TLS/mTLS et contrôle d’accès réseau.',
-    featured: true,
+    icon: ShieldCheck,
+    note: 'Future spécialisation souhaitée',
+    angleDeg: -52,
   },
   'Développement logiciel & APIs': {
-    layer: 'web',
-    subtitle: 'Conception d’APIs sécurisées, plateformes web modulaires et services réseau.',
+    icon: Code2,
+    angleDeg: -16,
   },
   'Systèmes & Données': {
-    layer: 'sec',
-    subtitle: 'Modélisation relationnelle, conteneurisation, virtualisation et gestion de code.',
+    icon: Server,
+    angleDeg: 18,
   },
   'Mathématiques & Modélisation': {
-    layer: 'data',
-    subtitle: 'Simulation probabiliste, analyse statistique et traitement de jeux de données.',
+    icon: Sigma,
+    angleDeg: 52,
   },
 };
 
-const LAYER_TABS: Array<{ id: LayerFilter; label: string }> = [
-  { id: 'all', label: 'Tous les domaines' },
-  { id: 'sec', label: 'Cybersécurité & Systèmes' },
-  { id: 'web', label: 'Développement & APIs' },
-  { id: 'data', label: 'Maths & Modélisation' },
-];
-
-const CORE_TECH_TILES = [
-  { name: 'Java', role: 'Backend' },
-  { name: 'Spring Boot', role: 'Framework Java' },
-  { name: 'Python', role: 'Scripting & Data' },
-  { name: 'FastAPI', role: 'API Python' },
-  { name: 'Angular', role: 'Frontend' },
-  { name: 'TypeScript', role: 'Web typé' },
-  { name: 'PostgreSQL', role: 'Base SQL' },
-  { name: 'Docker', role: 'Conteneurs' },
-  { name: 'Git & GitHub', role: 'Versioning' },
-];
-
 export function Skills() {
-  const [activeLayer, setActiveLayer] = useState<LayerFilter>('all');
+  const [hoveredName, setHoveredName] = useState<string | null>(null);
+  const [lines, setLines] = useState<ConnectorLine[]>([]);
+  const [stageSize, setStageSize] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
 
-  const filteredGroups =
-    activeLayer === 'all'
-      ? SKILL_GROUPS
-      : SKILL_GROUPS.filter((g) => GROUP_META[g.name]?.layer === activeLayer);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const hubRef = useRef<HTMLDivElement | null>(null);
+  const cardRefs = useRef<Record<string, HTMLElement | null>>({});
 
-  const specialtyGroup = filteredGroups.find(
-    (g) => GROUP_META[g.name]?.featured
-  );
-  const regularGroups = specialtyGroup
-    ? filteredGroups.filter((g) => g.name !== specialtyGroup.name)
-    : filteredGroups;
+  /* Calcule les lignes brisées (diagonale depuis le disque -> horizontale vers chaque capsule) */
+  const recomputeLines = useCallback(() => {
+    const stage = stageRef.current;
+    const hub = hubRef.current;
+    if (!stage || !hub) return;
+
+    const sRect = stage.getBoundingClientRect();
+    const hRect = hub.getBoundingClientRect();
+    if (sRect.width === 0 || sRect.height === 0) return;
+
+    const hubCx = hRect.left - sRect.left + hRect.width / 2;
+    const hubCy = hRect.top - sRect.top + hRect.height / 2;
+    const hubR = hRect.width / 2 + 12;
+
+    const nextLines: ConnectorLine[] = [];
+
+    SKILL_GROUPS.forEach((group, idx) => {
+      const card = cardRefs.current[group.name];
+      if (!card) return;
+      const cRect = card.getBoundingClientRect();
+
+      const fallbackAngles = [-52, -16, 18, 52];
+      const angleDeg = DOMAIN_META[group.name]?.angleDeg ?? fallbackAngles[idx % 4];
+      const rad = (angleDeg * Math.PI) / 180;
+
+      const dotX = hubCx + Math.cos(rad) * hubR;
+      const dotY = hubCy + Math.sin(rad) * hubR;
+
+      const endX = cRect.left - sRect.left;
+      const endY = cRect.top - sRect.top + cRect.height / 2;
+
+      /* Segment oblique à 45° proche du disque puis retour horizontal propre vers la capsule */
+      const deltaY = endY - dotY;
+      const diagLen = Math.min(Math.abs(deltaY), Math.max(0, endX - dotX - 24));
+      const elbowX = dotX + diagLen;
+      const elbowY = endY;
+
+      const d = `M ${dotX} ${dotY} L ${elbowX} ${elbowY} L ${endX} ${endY}`;
+      const active = hoveredName === null || hoveredName === group.name;
+
+      nextLines.push({ id: group.name, d, dotX, dotY, active });
+    });
+
+    setStageSize({ w: sRect.width, h: sRect.height });
+    setLines(nextLines);
+  }, [hoveredName]);
+
+  useLayoutEffect(() => {
+    recomputeLines();
+    const observer = new ResizeObserver(recomputeLines);
+    if (stageRef.current) observer.observe(stageRef.current);
+    window.addEventListener('resize', recomputeLines);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', recomputeLines);
+    };
+  }, [recomputeLines]);
+
+  const activeGroup = hoveredName
+    ? SKILL_GROUPS.find((g) => g.name === hoveredName)
+    : undefined;
 
   return (
     <div id="competences">
-      <section className="skills-section py-14 sm:py-18">
+      <section className="skills-section py-14 sm:py-20">
         <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
-          <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-5 mb-8">
-            <h2 className="font-display font-bold text-[clamp(1.85rem,3.4vw,2.55rem)] tracking-[-0.02em] text-white m-0">
-              Domaines et compétences
-            </h2>
+          <div
+            ref={stageRef}
+            className="relative grid grid-cols-1 lg:grid-cols-[320px_1fr] gap-10 lg:gap-24 items-center"
+          >
+            {/* Liaisons vectorielles sur écran bureau */}
+            {stageSize.w > 0 && (
+              <svg
+                aria-hidden="true"
+                width={stageSize.w}
+                height={stageSize.h}
+                viewBox={`0 0 ${stageSize.w} ${stageSize.h}`}
+                className="hidden lg:block pointer-events-none absolute inset-0 z-0 overflow-visible"
+              >
+                {lines.map((line) => (
+                  <g key={line.id}>
+                    <path
+                      d={line.d}
+                      fill="none"
+                      stroke={line.active ? '#FF6A00' : 'rgba(255, 255, 255, 0.16)'}
+                      strokeWidth={line.active ? 2 : 1.25}
+                      opacity={line.active ? 0.92 : 0.45}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <circle
+                      cx={line.dotX}
+                      cy={line.dotY}
+                      r={line.active ? 5 : 3.5}
+                      fill={line.active ? '#FF6A00' : '#52525B'}
+                    />
+                  </g>
+                ))}
+              </svg>
+            )}
 
-            <div
-              role="tablist"
-              aria-label="Filtrer par domaine technique"
-              className="skills-filter-bar inline-flex flex-wrap gap-1 p-1 self-start xl:self-auto"
-            >
-              {LAYER_TABS.map((tab) => {
-                const isSelected = activeLayer === tab.id;
+            {/* Disque central gauche */}
+            <div className="relative z-10 flex items-center justify-center">
+              <div ref={hubRef} className="skills-hub-wrap">
+                <div className="skills-hub-core">
+                  {activeGroup ? (
+                    <>
+                      <span className="block text-[11px] font-bold uppercase tracking-wider text-[#FF6A00] mb-1">
+                        Axe 0{SKILL_GROUPS.indexOf(activeGroup) + 1}
+                      </span>
+                      <h2 className="font-display font-bold text-lg sm:text-xl leading-snug text-white m-0">
+                        {activeGroup.name}
+                      </h2>
+                      <span className="block text-xs text-[#CBD5E1] mt-2">
+                        {activeGroup.items.length} compétences clés
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <h2 className="font-display font-bold text-[1.45rem] sm:text-[1.7rem] leading-[1.12] tracking-[-0.02em] text-white m-0">
+                        Domaines
+                        <span className="block text-[#FF6A00] my-0.5">&amp;</span>
+                        compétences
+                      </h2>
+                      <span className="block text-xs text-[#CBD5E1] mt-2.5">
+                        {SKILL_GROUPS.length} axes techniques
+                      </span>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Capsules horizontales empilées à droite */}
+            <div className="relative z-10 flex flex-col gap-4 sm:gap-5">
+              {SKILL_GROUPS.map((group, index) => {
+                const meta = DOMAIN_META[group.name] || { icon: Code2, angleDeg: 0 };
+                const Icon = meta.icon;
+                const isActive = hoveredName === group.name;
+                const isDimmed = hoveredName !== null && !isActive;
+                const numberLabel = String(index + 1).padStart(2, '0');
+
                 return (
-                  <button
-                    key={tab.id}
-                    role="tab"
-                    type="button"
-                    aria-selected={isSelected}
-                    onClick={() => setActiveLayer(tab.id)}
-                    className={`px-3.5 py-1.5 rounded-md font-display font-bold text-xs sm:text-sm whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 ${
-                      isSelected
-                        ? 'bg-[#FF6A00] text-[#0D0E12]'
-                        : 'text-[#CBD5E1] hover:text-white hover:bg-white/5'
+                  <article
+                    key={group.name}
+                    ref={(el) => {
+                      cardRefs.current[group.name] = el;
+                    }}
+                    onMouseEnter={() => setHoveredName(group.name)}
+                    onMouseLeave={() => setHoveredName(null)}
+                    onFocus={() => setHoveredName(group.name)}
+                    onBlur={() => setHoveredName(null)}
+                    className={`skill-capsule ${
+                      meta.note ? 'skill-capsule--featured' : ''
+                    } ${isActive ? 'skill-capsule--active' : ''} ${
+                      isDimmed ? 'skill-capsule--dimmed' : ''
                     }`}
                   >
-                    {tab.label}
-                  </button>
+                    <span aria-hidden="true" className="skill-capsule-divider" />
+
+                    <div className="skill-capsule-badge">
+                      <div className="skill-capsule-badge-inner">
+                        <Icon className="w-6 h-6 sm:w-7 sm:h-7" strokeWidth={2} aria-hidden="true" />
+                      </div>
+                    </div>
+
+                    <div className="flex-1 min-w-0 py-1">
+                      {meta.note && (
+                        <span className="block text-[11px] font-bold text-[#FF6A00] mb-0.5">
+                          {meta.note}
+                        </span>
+                      )}
+                      <h3 className="font-display font-bold text-base sm:text-lg text-white m-0 leading-snug">
+                        {group.name}
+                      </h3>
+                      <p className="m-0 mt-1 text-xs sm:text-[13.5px] text-[#CBD5E1] leading-relaxed">
+                        {group.items.join(' · ')}
+                      </p>
+                    </div>
+
+                    <span className="skill-capsule-index">{numberLabel}</span>
+                  </article>
                 );
               })}
             </div>
-          </div>
-
-          <div className="space-y-4">
-            {specialtyGroup && (
-              <article className="skill-specialty-card p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-[0.95fr_1.35fr] gap-5 lg:gap-8 items-center">
-                <div className="space-y-2">
-                  <span className="block text-xs font-bold text-[#FF6A00]">
-                    Future spécialisation souhaitée
-                  </span>
-                  <h3 className="font-display font-bold text-2xl text-white m-0">
-                    {specialtyGroup.name}
-                  </h3>
-                  <p className="m-0 text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
-                    {GROUP_META[specialtyGroup.name]?.subtitle}
-                  </p>
-                </div>
-
-                <ul className="list-none m-0 p-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                  {specialtyGroup.items.map((item) => (
-                    <li
-                      key={item}
-                      className="skill-field-cell skill-field-cell--featured"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            )}
-
-            {regularGroups.length > 0 && (
-              <div
-                className={`grid grid-cols-1 gap-4 ${
-                  regularGroups.length === 1
-                    ? 'grid-cols-1'
-                    : regularGroups.length === 2
-                    ? 'md:grid-cols-2'
-                    : 'md:grid-cols-3'
-                }`}
-              >
-                {regularGroups.map((group) => {
-                  const meta = GROUP_META[group.name] || {
-                    layer: 'web',
-                    subtitle: '',
-                  };
-
-                  return (
-                    <article
-                      key={group.name}
-                      className="skill-domain-card p-5 flex flex-col justify-between gap-4"
-                    >
-                      <div>
-                        <h3 className="font-display font-bold text-xl text-white m-0 mb-2">
-                          {group.name}
-                        </h3>
-                        <p className="m-0 text-sm text-[#A1A1AA] leading-relaxed">
-                          {meta.subtitle}
-                        </p>
-                      </div>
-
-                      <ul className="list-none m-0 p-0 pt-3.5 border-t border-white/10 flex flex-wrap gap-2">
-                        {group.items.map((item) => (
-                          <li key={item} className="skill-field-cell">
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    </article>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      <section aria-label="Pile technologique" className="tech-strip-section py-10 sm:py-14">
-        <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
-          <div className="text-center mb-7">
-            <h3 className="font-display font-bold text-[clamp(1.5rem,2.8vw,2rem)] tracking-[-0.02em] text-[#111216] m-0">
-              Pile technologique
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-3">
-            {CORE_TECH_TILES.map((tech) => (
-              <div
-                key={tech.name}
-                className="tech-stack-tile p-3.5 sm:p-4 flex flex-col items-center justify-center gap-2.5 text-center"
-              >
-                <TechIcon id={tech.name} />
-                <div>
-                  <span className="block text-xs font-bold text-[#111216] leading-tight">
-                    {tech.name}
-                  </span>
-                  <span className="block text-[11px] text-[#4B5563] mt-0.5">
-                    {tech.role}
-                  </span>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>

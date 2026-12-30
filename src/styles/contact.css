@@ -1,4 +1,4 @@
-/* Section Contact */
+/* Section Contact avec image d'arrière-plan plein écran */
 
 .contact-section {
   position: relative;
@@ -7,47 +7,54 @@
   color: #ffffff;
 }
 
+.contact-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(13, 14, 18, 0.62);
+  pointer-events: none;
+}
+
 .contact-aside-row {
-  background-color: #15171e;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 14px;
   color: #ffffff;
   transition: border-color 160ms ease, background-color 160ms ease;
 }
 
 .contact-aside-row:hover {
-  background-color: #191c25;
-  border-color: rgba(255, 106, 0, 0.55);
+  background-color: rgba(13, 14, 18, 0.24);
+  border-color: rgba(255, 106, 0, 0.82);
 }
 
 .contact-form-panel {
-  background-color: #15171e;
+  background-color: transparent;
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 18px;
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
 }
 
 .contact-field-input,
 .contact-field-textarea {
   width: 100%;
-  background-color: #1f222c;
+  background-color: rgba(13, 14, 18, 0.38);
+  backdrop-filter: blur(4px);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 10px;
   transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
 }
 
 .contact-field-input::placeholder,
 .contact-field-textarea::placeholder {
-  color: #9ca3af;
+  color: rgba(255, 255, 255, 0.68);
   opacity: 1;
 }
 
 .contact-field-input:focus,
 .contact-field-textarea:focus {
   outline: none;
-  background-color: #252935;
+  background-color: rgba(13, 14, 18, 0.62);
   border-color: #ff6a00;
-  box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.2);
+  box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.24);
 }

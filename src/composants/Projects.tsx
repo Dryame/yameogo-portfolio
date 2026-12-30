@@ -1,269 +1,453 @@
-/* Section Projets (cartes compactes) */
+/* Section Projets : architecture réseau en étoile autour d'un noyau central */
 
-import { useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Lock } from 'lucide-react';
 import {
   PROJECT_CATEGORIES,
   PROJECTS,
-  type ProjectCategory,
+  type ProjectItem,
 } from '../donnees/portfolio';
 import { ResilientImage } from './ResilientImage';
 
-type ProjectFilter = ProjectCategory | 'all';
-type ViewMode = 'bento' | 'index';
+interface TraceLine {
+  id: string;
+  d: string;
+  startX: number;
+  startY: number;
+  endX: number;
+  endY: number;
+  active: boolean;
+}
 
-const CATEGORY_ORDER: ProjectCategory[] = ['sec', 'net', 'app', 'data'];
+function findProject(id: string): ProjectItem | undefined {
+  return PROJECTS.find((p) => p.id === id);
+}
 
-export function Projects() {
-  const [activeTab, setActiveTab] = useState<ProjectFilter>('all');
-  const [viewMode, setViewMode] = useState<ViewMode>('bento');
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+/* Disposition équilibrée autour du noyau central */
+const TOP_PROJECT_ID = 'tp-cryptography';
+const BOTTOM_PROJECT_ID = 'analyse-multi-sources';
+const LEFT_PROJECT_IDS = [
+  'fasolock',
+  'verrou-cryptographique',
+  'portail-captif',
+  'serveur-http-statique',
+];
+const RIGHT_PROJECT_IDS = [
+  'ycognicore-cloud',
+  'diplochain',
+  'fasohack',
+  'file-d-attente',
+];
 
-  const tabs: Array<{ id: ProjectFilter; label: string; count: number }> = [
-    { id: 'all', label: 'Tous', count: PROJECTS.length },
-    ...CATEGORY_ORDER.map((id) => ({
-      id,
-      label: PROJECT_CATEGORIES[id],
-      count: PROJECTS.filter((p) => p.category === id).length,
-    })),
-  ];
-
-  const visibleProjects =
-    activeTab === 'all'
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === activeTab);
-
-  const handleTabKeyDown = (e: React.KeyboardEvent, index: number) => {
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      const next = (index + 1) % tabs.length;
-      setActiveTab(tabs[next].id);
-      tabRefs.current[next]?.focus();
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      const prev = (index + tabs.length - 1) % tabs.length;
-      setActiveTab(tabs[prev].id);
-      tabRefs.current[prev]?.focus();
-    }
-  };
+function NodeCard({
+  project,
+  side,
+  isHighlighted,
+  isDimmed,
+  isActive,
+  onEnter,
+  onLeave,
+  cardRef,
+}: {
+  project: ProjectItem;
+  side?: 'top' | 'bottom' | 'left' | 'right';
+  isHighlighted: boolean;
+  isDimmed: boolean;
+  isActive: boolean;
+  onEnter: () => void;
+  onLeave: () => void;
+  cardRef?: (el: HTMLElement | null) => void;
+}) {
+  const portClass =
+    side === 'top'
+      ? 'bottom-[-5px] left-1/2 -translate-x-1/2'
+      : side === 'bottom'
+      ? 'top-[-5px] left-1/2 -translate-x-1/2'
+      : side === 'left'
+      ? 'right-[-5px] top-1/2 -translate-y-1/2'
+      : side === 'right'
+      ? 'left-[-5px] top-1/2 -translate-y-1/2'
+      : 'hidden';
 
   return (
-    <section id="projets" className="projects-section py-10 sm:py-14">
-      <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
-        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 mb-6">
+    <article
+      ref={cardRef}
+      onMouseEnter={onEnter}
+      onMouseLeave={onLeave}
+      onFocus={onEnter}
+      onBlur={onLeave}
+      className={`project-node-card p-2.5 sm:p-3 flex items-center gap-3 ${
+        isActive ? 'project-node-card--active' : ''
+      } ${isDimmed ? 'project-node-card--dimmed' : ''} ${
+        isHighlighted && !isActive ? 'border-[#FF6A00]/65' : ''
+      }`}
+    >
+      {side && <span aria-hidden="true" className={`project-port-dot ${portClass}`} />}
+
+      <div
+        className="relative shrink-0 w-24 h-[68px] sm:w-28 sm:h-[74px] rounded-lg overflow-hidden border border-white/10"
+        style={{ backgroundColor: project.imageBg || '#0D0E12' }}
+      >
+        <ResilientImage
+          src={project.image}
+          alt={project.title}
+          className={`w-full h-full ${
+            project.imageFit === 'contain' ? 'object-contain p-1' : 'object-cover'
+          }`}
+          style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
+          fallbackLabel={project.title}
+        />
+      </div>
+
+      <div className="flex-1 min-w-0 flex flex-col justify-between gap-1">
+        <div className="flex items-center justify-between gap-2 text-[11px]">
+          <span className="font-bold text-[#FF6A00] truncate">
+            {PROJECT_CATEGORIES[project.category]}
+          </span>
+          <span className="text-[#9CA3AF] truncate hidden sm:inline">{project.type}</span>
+        </div>
+
+        <h3 className="font-display font-bold text-[0.95rem] text-white m-0 leading-tight truncate">
+          {project.title}
+        </h3>
+
+        <p className="m-0 text-[11.5px] text-[#CBD5E1] leading-snug line-clamp-2">
+          {project.text}
+        </p>
+
+        <div className="flex items-center justify-between gap-2 pt-0.5">
+          <span className="text-[10.5px] text-[#9CA3AF] truncate">
+            {project.stack.join(' · ')}
+          </span>
+
+          {project.link ? (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Ouvrir le dépôt ${project.title}`}
+              className="inline-flex items-center gap-0.5 text-[11.5px] font-bold text-[#FF6A00] no-underline hover:text-white transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>Dépôt</span>
+              <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+            </a>
+          ) : (
+            <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[#9CA3AF] whitespace-nowrap shrink-0">
+              <Lock className="w-2.5 h-2.5" aria-hidden="true" />
+              <span>Privé</span>
+            </span>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export function Projects() {
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [traces, setTraces] = useState<TraceLine[]>([]);
+  const [canvasSize, setCanvasSize] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
+
+  const canvasRef = useRef<HTMLDivElement | null>(null);
+  const hubRef = useRef<HTMLDivElement | null>(null);
+  const cardRefs = useRef<Record<string, HTMLElement | null>>({});
+
+  const topProject = findProject(TOP_PROJECT_ID);
+  const bottomProject = findProject(BOTTOM_PROJECT_ID);
+  const leftProjects = LEFT_PROJECT_IDS.map(findProject).filter(
+    (p): p is ProjectItem => Boolean(p)
+  );
+  const rightProjects = RIGHT_PROJECT_IDS.map(findProject).filter(
+    (p): p is ProjectItem => Boolean(p)
+  );
+
+  const hoveredProject = hoveredId ? findProject(hoveredId) : undefined;
+
+  /* Calcule les tracés orthogonaux exacts reliant chaque carte au noyau central */
+  const recomputeTraces = useCallback(() => {
+    const canvas = canvasRef.current;
+    const hub = hubRef.current;
+    if (!canvas || !hub) return;
+
+    const cRect = canvas.getBoundingClientRect();
+    const hRect = hub.getBoundingClientRect();
+    if (cRect.width === 0 || cRect.height === 0) return;
+
+    const hubCx = hRect.left - cRect.left + hRect.width / 2;
+    const hubCy = hRect.top - cRect.top + hRect.height / 2;
+    const hubRadius = hRect.width / 2;
+
+    const nextTraces: TraceLine[] = [];
+
+    const addTrace = (id: string, side: 'top' | 'bottom' | 'left' | 'right') => {
+      const el = cardRefs.current[id];
+      const project = findProject(id);
+      if (!el || !project) return;
+      const r = el.getBoundingClientRect();
+
+      let x1 = 0;
+      let y1 = 0;
+      let x2 = hubCx;
+      let y2 = hubCy;
+      let d = '';
+
+      if (side === 'top') {
+        x1 = r.left - cRect.left + r.width / 2;
+        y1 = r.bottom - cRect.top;
+        x2 = hubCx;
+        y2 = hubCy - hubRadius + 10;
+        d = `M ${x1} ${y1} L ${x2} ${y2}`;
+      } else if (side === 'bottom') {
+        x1 = r.left - cRect.left + r.width / 2;
+        y1 = r.top - cRect.top;
+        x2 = hubCx;
+        y2 = hubCy + hubRadius - 10;
+        d = `M ${x1} ${y1} L ${x2} ${y2}`;
+      } else if (side === 'left') {
+        x1 = r.right - cRect.left;
+        y1 = r.top - cRect.top + r.height / 2;
+        const dy = y1 - hubCy;
+        const elbowX = x1 + (hubCx - hubRadius - x1) * 0.45;
+        const targetY = hubCy + Math.max(-68, Math.min(68, dy * 0.42));
+        const dxCircle = Math.sqrt(Math.max(0, (hubRadius - 12) ** 2 - (targetY - hubCy) ** 2));
+        x2 = hubCx - dxCircle;
+        y2 = targetY;
+        d = `M ${x1} ${y1} C ${elbowX} ${y1}, ${elbowX} ${y2}, ${x2} ${y2}`;
+      } else {
+        x1 = r.left - cRect.left;
+        y1 = r.top - cRect.top + r.height / 2;
+        const dy = y1 - hubCy;
+        const elbowX = x1 - (x1 - (hubCx + hubRadius)) * 0.45;
+        const targetY = hubCy + Math.max(-68, Math.min(68, dy * 0.42));
+        const dxCircle = Math.sqrt(Math.max(0, (hubRadius - 12) ** 2 - (targetY - hubCy) ** 2));
+        x2 = hubCx + dxCircle;
+        y2 = targetY;
+        d = `M ${x1} ${y1} C ${elbowX} ${y1}, ${elbowX} ${y2}, ${x2} ${y2}`;
+      }
+
+      const active = hoveredId === null || hoveredId === id;
+
+      nextTraces.push({ id, d, startX: x1, startY: y1, endX: x2, endY: y2, active });
+    };
+
+    if (topProject) addTrace(topProject.id, 'top');
+    if (bottomProject) addTrace(bottomProject.id, 'bottom');
+    leftProjects.forEach((p) => addTrace(p.id, 'left'));
+    rightProjects.forEach((p) => addTrace(p.id, 'right'));
+
+    setCanvasSize({ w: cRect.width, h: cRect.height });
+    setTraces(nextTraces);
+  }, [hoveredId]);
+
+  useLayoutEffect(() => {
+    recomputeTraces();
+    const observer = new ResizeObserver(recomputeTraces);
+    if (canvasRef.current) observer.observe(canvasRef.current);
+    window.addEventListener('resize', recomputeTraces);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', recomputeTraces);
+    };
+  }, [recomputeTraces]);
+
+  return (
+    <section id="projets" className="projects-section py-12 sm:py-16">
+      <div aria-hidden="true" className="projects-grid-backdrop" />
+
+      <div className="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
+        <div className="mb-8">
           <h2 className="font-display font-bold text-[clamp(1.75rem,3vw,2.35rem)] tracking-[-0.02em] text-white m-0">
             Projets réalisés
           </h2>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <div
-              role="tablist"
-              aria-label="Filtrer les projets par domaine"
-              className="project-toolbar-dark flex flex-wrap gap-1 p-1"
-            >
-              {tabs.map((tab, index) => {
-                const isSelected = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    ref={(el) => {
-                      tabRefs.current[index] = el;
-                    }}
-                    role="tab"
-                    type="button"
-                    aria-selected={isSelected}
-                    tabIndex={isSelected ? 0 : -1}
-                    onClick={() => setActiveTab(tab.id)}
-                    onKeyDown={(e) => handleTabKeyDown(e, index)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-display font-bold text-xs sm:text-sm whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 ${
-                      isSelected
-                        ? 'bg-[#FF6A00] text-[#0D0E12]'
-                        : 'text-[#CBD5E1] hover:text-white hover:bg-white/5'
-                    }`}
-                  >
-                    <span>{tab.label}</span>
-                    <span
-                      className={`text-[11px] font-bold tabular-nums ${
-                        isSelected ? 'text-[#0D0E12]/80' : 'text-[#A1A1AA]'
-                      }`}
-                    >
-                      {tab.count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div
-              role="group"
-              aria-label="Mode d'affichage des projets"
-              className="project-toolbar-dark inline-flex items-center gap-1 p-1"
-            >
-              <button
-                type="button"
-                onClick={() => setViewMode('bento')}
-                aria-pressed={viewMode === 'bento'}
-                className={`px-3 py-1 rounded-md text-xs sm:text-sm font-display font-bold cursor-pointer transition-colors ${
-                  viewMode === 'bento'
-                    ? 'bg-[#FF6A00] text-[#0D0E12]'
-                    : 'text-[#CBD5E1] hover:text-white hover:bg-white/5'
-                }`}
-              >
-                Galerie
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('index')}
-                aria-pressed={viewMode === 'index'}
-                className={`px-3 py-1 rounded-md text-xs sm:text-sm font-display font-bold cursor-pointer transition-colors ${
-                  viewMode === 'index'
-                    ? 'bg-[#FF6A00] text-[#0D0E12]'
-                    : 'text-[#CBD5E1] hover:text-white hover:bg-white/5'
-                }`}
-              >
-                Liste
-              </button>
-            </div>
-          </div>
         </div>
 
-        {viewMode === 'bento' && (
-          <div
-            role="tabpanel"
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
-          >
-            {visibleProjects.map((project) => (
-              <article
-                key={project.id}
-                className="project-card-dark group flex flex-col justify-between"
-              >
-                <div
-                  className="relative overflow-hidden h-32 sm:h-36 border-b border-white/8"
-                  style={{
-                    backgroundColor: project.imageBg || '#1B1D23',
-                  }}
+        {/* Vue réseau en étoile (Bureau + repli responsive tablette/mobile) */}
+        <div>
+            {/* Desktop hub-and-spoke ecosystem */}
+            <div ref={canvasRef} className="hidden lg:block relative py-2">
+              {canvasSize.w > 0 && (
+                <svg
+                  aria-hidden="true"
+                  width={canvasSize.w}
+                  height={canvasSize.h}
+                  viewBox={`0 0 ${canvasSize.w} ${canvasSize.h}`}
+                  className="pointer-events-none absolute inset-0 z-0 overflow-visible"
                 >
-                  <ResilientImage
-                    src={project.image}
-                    alt={project.title}
-                    className={`w-full h-full transition-transform duration-300 ease-out group-hover:scale-[1.03] ${
-                      project.imageFit === 'contain'
-                        ? 'object-contain p-1.5'
-                        : 'object-cover'
-                    }`}
-                    style={
-                      project.imagePosition
-                        ? { objectPosition: project.imagePosition }
-                        : undefined
-                    }
-                    fallbackLabel={project.title}
-                  />
-                </div>
+                  {traces.map((trace) => (
+                    <g key={trace.id}>
+                      {trace.active && (
+                        <path
+                          d={trace.d}
+                          fill="none"
+                          stroke="#FF6A00"
+                          strokeWidth={5}
+                          opacity={0.14}
+                          strokeLinecap="round"
+                        />
+                      )}
+                      <path
+                        d={trace.d}
+                        fill="none"
+                        stroke={trace.active ? '#FF6A00' : 'rgba(255, 255, 255, 0.14)'}
+                        strokeWidth={trace.active ? 2 : 1.25}
+                        opacity={trace.active ? 0.94 : 0.55}
+                        strokeLinecap="round"
+                      />
+                      {trace.active && (
+                        <>
+                          <circle cx={trace.startX} cy={trace.startY} r="3.5" fill="#FF6A00" />
+                          <circle cx={trace.endX} cy={trace.endY} r="3" fill="#FF6A00" />
+                        </>
+                      )}
+                    </g>
+                  ))}
+                </svg>
+              )}
 
-                <div className="p-3.5 flex-1 flex flex-col justify-between gap-2.5">
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-2 text-[11px] text-[#A1A1AA]">
-                      <span className="font-bold text-[#FF6A00]">
-                        {PROJECT_CATEGORIES[project.category]}
-                      </span>
-                      <span className="truncate">{project.type}</span>
-                    </div>
+              <div className="relative z-10 flex flex-col items-center gap-6">
+                {/* Carte sommet */}
+                {topProject && (
+                  <div className="w-full max-w-[430px]">
+                    <NodeCard
+                      project={topProject}
+                      side="top"
+                      isHighlighted
+                      isDimmed={hoveredId !== null && hoveredId !== topProject.id}
+                      isActive={hoveredId === topProject.id}
+                      onEnter={() => setHoveredId(topProject.id)}
+                      onLeave={() => setHoveredId(null)}
+                      cardRef={(el) => {
+                        cardRefs.current[topProject.id] = el;
+                      }}
+                    />
+                  </div>
+                )}
 
-                    <div>
-                      <h3 className="font-display font-bold text-[1rem] text-white mb-1 leading-snug">
-                        {project.title}
-                      </h3>
-                      <p className="m-0 text-xs text-[#CBD5E1] leading-snug line-clamp-2">
-                        {project.text}
-                      </p>
+                {/* Rangée principale : 4 projets à gauche | Noyau central | 4 projets à droite */}
+                <div className="w-full grid grid-cols-[1fr_264px_1fr] gap-10 xl:gap-12 items-center">
+                  <div className="flex flex-col gap-3.5">
+                    {leftProjects.map((project) => (
+                      <NodeCard
+                        key={project.id}
+                        project={project}
+                        side="left"
+                        isHighlighted
+                        isDimmed={hoveredId !== null && hoveredId !== project.id}
+                        isActive={hoveredId === project.id}
+                        onEnter={() => setHoveredId(project.id)}
+                        onLeave={() => setHoveredId(null)}
+                        cardRef={(el) => {
+                          cardRefs.current[project.id] = el;
+                        }}
+                      />
+                    ))}
+                  </div>
+
+                  {/* Noyau central avec globe réseau SVG */}
+                  <div className="flex items-center justify-center">
+                    <div ref={hubRef} className="projects-hub-stage">
+                      <div aria-hidden="true" className="projects-hub-ring-outer" />
+                      <div aria-hidden="true" className="projects-hub-ring-inner hub-orbit-spin" />
+
+                      <div className="projects-hub-core">
+                        {/* Globe filaire discret */}
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 120 120"
+                          className="absolute inset-0 w-full h-full opacity-20 pointer-events-none"
+                        >
+                          <circle cx="60" cy="60" r="46" stroke="#FF6A00" strokeWidth="1" fill="none" />
+                          <ellipse cx="60" cy="60" rx="22" ry="46" stroke="#FFFFFF" strokeWidth="0.9" fill="none" />
+                          <ellipse cx="60" cy="60" rx="46" ry="18" stroke="#FFFFFF" strokeWidth="0.9" fill="none" />
+                          <line x1="14" y1="60" x2="106" y2="60" stroke="#FF6A00" strokeWidth="0.8" />
+                          <line x1="60" y1="14" x2="60" y2="106" stroke="#FF6A00" strokeWidth="0.8" />
+                        </svg>
+
+                        <div className="relative z-10 space-y-1">
+                          {hoveredProject ? (
+                            <>
+                              <span className="block text-[10.5px] font-bold uppercase tracking-wider text-[#FF6A00]">
+                                {PROJECT_CATEGORIES[hoveredProject.category]}
+                              </span>
+                              <strong className="block font-display font-bold text-base text-white leading-tight">
+                                {hoveredProject.title}
+                              </strong>
+                              <span className="block text-[11px] text-[#CBD5E1] leading-snug">
+                                {hoveredProject.stack.join(' · ')}
+                              </span>
+                            </>
+                          ) : (
+                            <>
+                              <strong className="block font-display font-bold text-[2rem] leading-none text-[#FF6A00] tabular-nums">
+                                {PROJECTS.length}
+                              </strong>
+                              <span className="block font-display font-bold text-sm text-white">
+                                Projets réalisés
+                              </span>
+                              <span className="block text-[10.5px] text-[#A1A1AA]">
+                                Sécurité · Réseaux · Apps · Données
+                              </span>
+                            </>
+                          )}
+                        </div>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="pt-2.5 border-t border-white/8 flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-medium text-[#9CA3AF] truncate">
-                      {project.stack.join(' · ')}
-                    </span>
-
-                    {project.link ? (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Ouvrir le dépôt ${project.title}`}
-                        className="inline-flex items-center gap-0.5 text-xs font-bold text-[#FF6A00] no-underline hover:text-white transition-colors whitespace-nowrap shrink-0"
-                      >
-                        <span>Dépôt</span>
-                        <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-                      </a>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#9CA3AF] whitespace-nowrap shrink-0">
-                        <Lock className="w-3 h-3" aria-hidden="true" />
-                        <span>Privé</span>
-                      </span>
-                    )}
+                  <div className="flex flex-col gap-3.5">
+                    {rightProjects.map((project) => (
+                      <NodeCard
+                        key={project.id}
+                        project={project}
+                        side="right"
+                        isHighlighted
+                        isDimmed={hoveredId !== null && hoveredId !== project.id}
+                        isActive={hoveredId === project.id}
+                        onEnter={() => setHoveredId(project.id)}
+                        onLeave={() => setHoveredId(null)}
+                        cardRef={(el) => {
+                          cardRefs.current[project.id] = el;
+                        }}
+                      />
+                    ))}
                   </div>
                 </div>
-              </article>
-            ))}
-          </div>
-        )}
 
-        {viewMode === 'index' && (
-          <div role="tabpanel" className="project-table-dark">
-            <div className="hidden md:grid grid-cols-[1.3fr_150px_1.2fr_120px] gap-4 px-4 py-2.5 bg-[#101218] border-b border-white/10 text-xs font-display font-bold text-[#FF6A00]">
-              <span>Solution</span>
-              <span>Domaine</span>
-              <span>Technologies</span>
-              <span className="text-right">Dépôt</span>
+                {/* Carte basse */}
+                {bottomProject && (
+                  <div className="w-full max-w-[430px]">
+                    <NodeCard
+                      project={bottomProject}
+                      side="bottom"
+                      isHighlighted
+                      isDimmed={hoveredId !== null && hoveredId !== bottomProject.id}
+                      isActive={hoveredId === bottomProject.id}
+                      onEnter={() => setHoveredId(bottomProject.id)}
+                      onLeave={() => setHoveredId(null)}
+                      cardRef={(el) => {
+                        cardRefs.current[bottomProject.id] = el;
+                      }}
+                    />
+                  </div>
+                )}
+              </div>
             </div>
 
-            <div className="divide-y divide-white/8">
-              {visibleProjects.map((project) => (
-                <div
+            {/* Version mobile / tablette */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 lg:hidden">
+              {PROJECTS.map((project) => (
+                <NodeCard
                   key={project.id}
-                  className="grid grid-cols-1 md:grid-cols-[1.3fr_150px_1.2fr_120px] gap-1.5 md:gap-4 items-center px-4 py-2.5 hover:bg-white/[0.03] transition-colors"
-                >
-                  <div className="min-w-0">
-                    <strong className="block font-display font-bold text-sm text-white">
-                      {project.title}
-                    </strong>
-                    <p className="m-0 text-xs text-[#CBD5E1] truncate">
-                      {project.text}
-                    </p>
-                  </div>
-
-                  <div className="text-xs font-bold text-white">
-                    {PROJECT_CATEGORIES[project.category]}
-                    <span className="text-[#9CA3AF] font-normal"> · {project.type}</span>
-                  </div>
-
-                  <div className="text-xs text-[#CBD5E1]">
-                    {project.stack.join(' · ')}
-                  </div>
-
-                  <div className="md:text-right">
-                    {project.link ? (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-0.5 text-xs font-bold text-[#FF6A00] no-underline hover:text-white transition-colors"
-                      >
-                        <span>Dépôt</span>
-                        <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-                      </a>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-[#9CA3AF]">
-                        <Lock className="w-3 h-3" aria-hidden="true" />
-                        <span>Privé</span>
-                      </span>
-                    )}
-                  </div>
-                </div>
+                  project={project}
+                  isHighlighted
+                  isDimmed={false}
+                  isActive={false}
+                  onEnter={() => {}}
+                  onLeave={() => {}}
+                />
               ))}
             </div>
-          </div>
-        )}
+        </div>
       </div>
     </section>
   );

@@ -1,15 +1,7 @@
 /* Section Contact */
 
 import { useState } from 'react';
-import {
-  Check,
-  Copy,
-  ExternalLink,
-  Github,
-  Mail,
-  MapPin,
-  Phone,
-} from 'lucide-react';
+import { Check, Copy, Mail, Phone } from 'lucide-react';
 import { PROFILE } from '../donnees/portfolio';
 
 interface FormErrors {
@@ -87,17 +79,14 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="contact-section py-14 sm:py-18">
-      <svg
+    <section id="contact" className="contact-section py-14 sm:py-20">
+      <img
+        src={PROFILE.contactBgImage}
+        alt=""
         aria-hidden="true"
-        viewBox="0 0 360 520"
-        fill="none"
-        preserveAspectRatio="none"
-        className="pointer-events-none hidden lg:block absolute right-0 top-0 h-full w-48 opacity-95"
-      >
-        <polygon points="150,0 360,0 360,520 40,520" fill="#FF6A00" opacity="0.22" />
-        <polygon points="210,80 360,0 360,440 120,520" fill="#FF6A00" opacity="0.9" />
-      </svg>
+        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+      />
+      <div aria-hidden="true" className="contact-bg-overlay" />
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-8 lg:gap-12 items-start">
         <aside className="flex flex-col gap-5 text-white">
@@ -115,7 +104,7 @@ export function Contact() {
                   <Mail className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <small className="block text-xs font-bold text-[#A1A1AA]">
+                  <small className="block text-xs font-bold text-white/80">
                     E-mail
                   </small>
                   <span className="block text-sm font-bold text-white truncate group-hover:text-[#FF6A00] transition-colors">
@@ -128,7 +117,7 @@ export function Contact() {
                 type="button"
                 onClick={() => handleCopy('email', PROFILE.email)}
                 aria-label="Copier l'adresse e-mail"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1F222C] border border-white/10 hover:bg-[#FF6A00] hover:border-[#FF6A00] hover:text-[#0D0E12] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-transparent border border-white/30 hover:bg-[#FF6A00] hover:border-[#FF6A00] hover:text-[#0D0E12] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
               >
                 {copiedField === 'email' ? (
                   <>
@@ -153,7 +142,7 @@ export function Contact() {
                   <Phone className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <small className="block text-xs font-bold text-[#A1A1AA]">
+                  <small className="block text-xs font-bold text-white/80">
                     Téléphone
                   </small>
                   <span className="block text-sm font-bold text-white tabular-nums group-hover:text-[#FF6A00] transition-colors">
@@ -166,7 +155,7 @@ export function Contact() {
                 type="button"
                 onClick={() => handleCopy('phone', PROFILE.phone)}
                 aria-label="Copier le numéro de téléphone"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1F222C] border border-white/10 hover:bg-[#FF6A00] hover:border-[#FF6A00] hover:text-[#0D0E12] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-transparent border border-white/30 hover:bg-[#FF6A00] hover:border-[#FF6A00] hover:text-[#0D0E12] text-white text-xs font-bold transition-colors cursor-pointer shrink-0"
               >
                 {copiedField === 'phone' ? (
                   <>
@@ -182,44 +171,6 @@ export function Contact() {
               </button>
             </div>
 
-            <a
-              href={PROFILE.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-aside-row px-4 py-3 flex items-center justify-between gap-3 text-white no-underline group"
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="w-9 h-9 rounded-lg bg-[#FF6A00]/14 border border-[#FF6A00]/35 text-[#FF6A00] flex items-center justify-center shrink-0">
-                  <Github className="w-4 h-4" aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <small className="block text-xs font-bold text-[#A1A1AA]">
-                    GitHub
-                  </small>
-                  <span className="block text-sm font-bold text-white truncate group-hover:text-[#FF6A00] transition-colors">
-                    {PROFILE.githubLabel}
-                  </span>
-                </div>
-              </div>
-
-              <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#1F222C] border border-white/10 text-[#CBD5E1] group-hover:bg-[#FF6A00] group-hover:border-[#FF6A00] group-hover:text-[#0D0E12] transition-colors shrink-0">
-                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-              </span>
-            </a>
-
-            <div className="contact-aside-row px-4 py-3 flex items-center gap-3 text-white">
-              <span className="w-9 h-9 rounded-lg bg-[#FF6A00]/14 border border-[#FF6A00]/35 text-[#FF6A00] flex items-center justify-center shrink-0">
-                <MapPin className="w-4 h-4" aria-hidden="true" />
-              </span>
-              <div>
-                <small className="block text-xs font-bold text-[#A1A1AA]">
-                  Localisation
-                </small>
-                <span className="block text-sm font-bold text-white">
-                  {PROFILE.location}
-                </span>
-              </div>
-            </div>
           </div>
         </aside>
 
@@ -249,7 +200,7 @@ export function Contact() {
                     className={`px-3.5 py-2.5 rounded-lg text-sm font-bold cursor-pointer transition-colors border ${
                       isSelected
                         ? 'bg-[#FF6A00] border-[#FF6A00] text-[#0D0E12]'
-                        : 'bg-[#1F222C] border-white/10 text-white hover:border-[#FF6A00]/60'
+                        : 'bg-[#0D0E12]/38 backdrop-blur-[4px] border-white/30 text-white hover:border-[#FF6A00]/80'
                     }`}
                   >
                     {opt.label}

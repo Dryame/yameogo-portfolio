@@ -48,26 +48,20 @@ synchroniser_portfolio() {
 
   echo "[1/5] Recherche de l'archive zip..."
 
-  # Cherche d'abord le fichier avec le nom exact
+  # Sélectionne automatiquement l'archive *portfolio*.zip la plus récente
+  local NEWEST_MTIME=0
   for dir in "${SEARCH_DIRS[@]}"; do
-    if [[ -f "$dir/$ZIP_EXACT" ]]; then
-      ZIP_PATH="$dir/$ZIP_EXACT"
-      break
-    fi
-  done
-
-  # Si le nom exact n'est pas trouvé, cherche le fichier le plus récent contenant "portfolio"
-  if [[ -z "$ZIP_PATH" ]]; then
-    for dir in "${SEARCH_DIRS[@]}"; do
-      [[ -d "$dir" ]] || continue
-      local CANDIDATE=""
-      CANDIDATE="$(find "$dir" -maxdepth 2 -type f -iname "*portfolio*.zip" 2>/dev/null | head -n 1 || true)"
-      if [[ -n "$CANDIDATE" ]]; then
+    [[ -d "$dir" ]] || continue
+    while IFS= read -r CANDIDATE; do
+      [[ -f "$CANDIDATE" ]] || continue
+      local MTIME=0
+      MTIME="$(stat -c %Y "$CANDIDATE" 2>/dev/null || stat -f %m "$CANDIDATE" 2>/dev/null || echo 0)"
+      if (( MTIME >= NEWEST_MTIME )); then
+        NEWEST_MTIME="$MTIME"
         ZIP_PATH="$CANDIDATE"
-        break
       fi
-    done
-  fi
+    done < <(find "$dir" -maxdepth 2 -type f \( -name "$ZIP_EXACT" -o -iname "*portfolio*.zip" \) 2>/dev/null || true)
+  done
 
   # Arrête proprement si aucune archive n'est trouvée
   if [[ -z "$ZIP_PATH" ]]; then
