@@ -30,7 +30,7 @@ export function Profile() {
               />
             </figure>
           </div>
-          <p className="m-0 mt-3 text-sm font-medium text-[#4B5563] text-center">
+          <p className="m-0 mt-3 text-sm font-medium text-[#CBD5E1] text-center">
             Sortie d’étude à CIMAF, Bobo-Dioulasso
           </p>
         </div>
@@ -45,8 +45,8 @@ export function Profile() {
           >
             <path
               d="M 2 98 L 2 2 L 195 2"
-              stroke="#0D0E12"
-              strokeOpacity="0.45"
+              stroke="#FFFFFF"
+              strokeOpacity="0.38"
               strokeWidth="1.5"
             />
             <polygon points="0,34 11,34 11,88 0,98" fill="#FF6A00" />
@@ -63,8 +63,8 @@ export function Profile() {
           >
             <path
               d="M 208 7 L 208 103 L 15 103"
-              stroke="#0D0E12"
-              strokeOpacity="0.45"
+              stroke="#FFFFFF"
+              strokeOpacity="0.38"
               strokeWidth="1.5"
             />
             <polygon points="210,71 199,71 199,17 210,7" fill="#FF6A00" />
@@ -78,11 +78,11 @@ export function Profile() {
           <span aria-hidden="true" className="profile-hud-ticks profile-hud-ticks--bottom hidden sm:block" />
 
           <div className="profile-hud-inner p-6 sm:p-8 flex flex-col items-start">
-            <h2 className="font-display font-bold text-[clamp(1.85rem,3.2vw,2.55rem)] tracking-[-0.02em] text-[#111216] m-0">
+            <h2 className="font-display font-bold text-[clamp(1.85rem,3.2vw,2.55rem)] tracking-[-0.02em] text-white m-0">
               À propos de moi
             </h2>
 
-            <div className="mt-4 space-y-3 text-[#374151] text-[0.98rem] sm:text-base leading-relaxed max-w-2xl">
+            <div className="mt-4 space-y-3 text-[#CBD5E1] text-[0.98rem] sm:text-base leading-relaxed max-w-2xl">
               <p className="m-0">{PROFILE.aboutParagraphs[0]}</p>
               <p className="m-0">{PROFILE.aboutParagraphs[1]}</p>
               <p className="m-0">{PROFILE.aboutParagraphs[2]}</p>
@@ -94,7 +94,7 @@ export function Profile() {
                   key={school.id}
                   className="profile-pillar-card p-4 flex items-center gap-3.5"
                 >
-                  <div className="shrink-0 w-11 h-11 p-1.5 bg-white rounded-lg border border-black/10 flex items-center justify-center">
+                  <div className="shrink-0 w-11 h-11 p-1.5 bg-white rounded-lg border border-white/15 flex items-center justify-center">
                     <ResilientImage
                       src={school.logo}
                       alt={school.alt}
@@ -104,14 +104,14 @@ export function Profile() {
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <strong className="font-display font-bold text-base text-[#111216]">
+                      <strong className="font-display font-bold text-base text-white">
                         {school.shortName}
                       </strong>
                       <span className="text-xs font-bold text-[#FF6A00] tabular-nums">
                         {SCHOOL_YEARS[school.id]}
                       </span>
                     </div>
-                    <span className="block mt-0.5 text-xs sm:text-sm text-[#4B5563] leading-snug">
+                    <span className="block mt-0.5 text-xs sm:text-sm text-[#CBD5E1] leading-snug">
                       {school.degree}
                     </span>
                   </div>
@@ -122,14 +122,14 @@ export function Profile() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href="#parcours"
-                className="inline-flex items-center px-5 py-2.5 rounded-lg bg-[#111216] text-white font-bold text-sm sm:text-base no-underline hover:bg-[#FF6A00] hover:text-[#0D0E12] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center px-5 py-2.5 rounded-lg bg-[#FF6A00] text-[#0D0E12] font-bold text-sm sm:text-base no-underline hover:bg-[#FF8533] transition-colors whitespace-nowrap shrink-0"
               >
                 Voir mon parcours
               </a>
 
               <a
                 href="#contact"
-                className="inline-flex items-center px-5 py-2.5 rounded-lg bg-white border border-black/15 text-[#111216] font-bold text-sm sm:text-base no-underline hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center px-5 py-2.5 rounded-lg bg-transparent border border-white/25 text-white font-bold text-sm sm:text-base no-underline hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors whitespace-nowrap shrink-0"
               >
                 Me contacter
               </a>

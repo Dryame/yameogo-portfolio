@@ -1,4 +1,4 @@
-/* Section Projets : architecture réseau en étoile aux couleurs du portfolio (#0D0E12, #15171E, #FF6A00) */
+/* Section Projets : fond noir uni #0D0E12 sans grille pour une lisibilité maximale */
 
 .projects-section {
   position: relative;
@@ -7,22 +7,13 @@
   color: #ffffff;
 }
 
-.projects-grid-backdrop {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-/* Carte projet style terminal / panneau de contrôle */
+/* Carte projet style panneau de contrôle sur fond noir */
 .project-node-card {
   position: relative;
   background-color: #15171e;
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
   transition: border-color 180ms ease, transform 180ms ease, opacity 180ms ease, box-shadow 180ms ease;
 }
 
@@ -35,7 +26,7 @@
   border-color: #ff6a00;
   border-style: solid;
   pointer-events: none;
-  opacity: 0.72;
+  opacity: 0.85;
   transition: opacity 180ms ease, width 180ms ease, height 180ms ease;
 }
 
@@ -56,7 +47,7 @@
 .project-node-card:hover,
 .project-node-card--active {
   border-color: #ff6a00;
-  box-shadow: 0 0 0 1px rgba(255, 106, 0, 0.35), 0 10px 26px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 1px rgba(255, 106, 0, 0.45), 0 14px 30px rgba(0, 0, 0, 0.55);
 }
 
 .project-node-card:hover::before,
@@ -69,7 +60,7 @@
 }
 
 .project-node-card--dimmed {
-  opacity: 0.32;
+  opacity: 0.48;
 }
 
 .project-node-card--dimmed:hover {
@@ -83,27 +74,27 @@
 
 .project-node-card--dimmed:hover .project-port-dot {
   background-color: #ff6a00;
-  box-shadow: 0 0 8px rgba(255, 106, 0, 0.75);
+  box-shadow: 0 0 0 1px rgba(255, 106, 0, 0.45);
 }
 
 /* Points de connexion vers le noyau central */
 .project-port-dot {
   position: absolute;
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 9999px;
   background-color: #ff6a00;
   border: 2px solid #0d0e12;
-  box-shadow: 0 0 8px rgba(255, 106, 0, 0.75);
+  box-shadow: 0 0 8px rgba(255, 106, 0, 0.7);
   z-index: 3;
   pointer-events: none;
 }
 
-/* Noyau central (globe réseau et anneaux concentriques) */
+/* Noyau central (cadran orbital de précision) */
 .projects-hub-stage {
   position: relative;
-  width: 240px;
-  height: 240px;
+  width: 248px;
+  height: 248px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -113,31 +104,54 @@
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 106, 0, 0.35);
+  border: 1.5px solid rgba(255, 106, 0, 0.55);
+  background-color: #111319;
+  box-shadow: 0 0 32px rgba(255, 106, 0, 0.14);
 }
 
 .projects-hub-ring-inner {
   position: absolute;
-  inset: 18px;
+  inset: 28px;
   border-radius: 9999px;
-  border: 2px dashed rgba(255, 255, 255, 0.16);
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  pointer-events: none;
 }
 
 .projects-hub-core {
   position: relative;
   z-index: 2;
-  width: 172px;
-  height: 172px;
+  width: 176px;
+  height: 176px;
   border-radius: 9999px;
-  background-color: #111319;
-  border: 2px solid #ff6a00;
-  box-shadow: 0 0 36px rgba(255, 106, 0, 0.22), inset 0 0 24px rgba(255, 106, 0, 0.14);
+  background-color: #0d0e12;
+  border: 3px solid #ff6a00;
+  box-shadow:
+    0 0 0 5px #15171e,
+    0 18px 36px rgba(0, 0, 0, 0.65);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
   padding: 1rem;
+  overflow: hidden;
+}
+
+.projects-hub-core::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+.projects-hub-rule {
+  width: 30px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: #ff6a00;
+  margin: 0.4rem auto;
 }
 
 /* Rotation douce du globe de fond (respecte prefers-reduced-motion dans base.css) */

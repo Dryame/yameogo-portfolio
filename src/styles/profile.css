@@ -1,22 +1,23 @@
-/* Section Profil (fond clair #F5F5F7 + cadre géométrique orange/noir autour du texte) */
+/* Section Profil (fond noir #0D0E12 + cadre géométrique orange/blanc autour du texte) */
 
 .profile-section {
   position: relative;
   overflow: hidden;
-  background-color: #f5f5f7;
-  color: #111216;
+  background-color: #0d0e12;
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .profile-photo-card {
   position: relative;
   border-radius: 20px;
   overflow: hidden;
-  background-color: #ffffff;
-  border: 1px solid rgba(17, 18, 22, 0.1);
-  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.1);
+  background-color: #15171e;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
 }
 
-/* Cadre HUD inspiré de la maquette (coins chanfreinés #FF6A00 et filets fins #0D0E12) */
+/* Cadre HUD inspiré de la maquette (coins chanfreinés #FF6A00 et filets fins clairs) */
 .profile-hud-frame {
   position: relative;
   padding: 12px;
@@ -31,10 +32,10 @@
 .profile-hud-inner {
   position: relative;
   z-index: 2;
-  background-color: #ffffff;
+  background-color: #15171e;
   border: 2px solid #ff6a00;
   border-radius: 16px;
-  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
 }
 
 .profile-hud-corner-tr,
@@ -42,7 +43,7 @@
   position: absolute;
   width: 72px;
   height: 72px;
-  border-color: rgba(13, 14, 18, 0.28);
+  border-color: rgba(255, 255, 255, 0.28);
   border-style: solid;
   pointer-events: none;
   z-index: 1;
@@ -74,8 +75,8 @@
     #ff6a00 18px,
     transparent 18px,
     transparent 24px,
-    #0d0e12 24px,
-    #0d0e12 28px,
+    rgba(255, 255, 255, 0.55) 24px,
+    rgba(255, 255, 255, 0.55) 28px,
     transparent 28px,
     transparent 34px
   );
@@ -92,15 +93,15 @@
 }
 
 .profile-pillar-card {
-  background-color: #f5f5f7;
-  border: 1px solid rgba(17, 18, 22, 0.1);
+  background-color: #1c1f29;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 14px;
-  color: #111216;
+  color: #ffffff;
   transition: transform 170ms ease, border-color 170ms ease, box-shadow 170ms ease;
 }
 
 .profile-pillar-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(255, 106, 0, 0.65);
-  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+  border-color: rgba(255, 106, 0, 0.72);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
 }

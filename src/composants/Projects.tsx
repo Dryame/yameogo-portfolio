@@ -195,21 +195,21 @@ export function Projects() {
         x1 = r.left - cRect.left + r.width / 2;
         y1 = r.bottom - cRect.top;
         x2 = hubCx;
-        y2 = hubCy - hubRadius + 10;
+        y2 = hubCy - hubRadius;
         d = `M ${x1} ${y1} L ${x2} ${y2}`;
       } else if (side === 'bottom') {
         x1 = r.left - cRect.left + r.width / 2;
         y1 = r.top - cRect.top;
         x2 = hubCx;
-        y2 = hubCy + hubRadius - 10;
+        y2 = hubCy + hubRadius;
         d = `M ${x1} ${y1} L ${x2} ${y2}`;
       } else if (side === 'left') {
         x1 = r.right - cRect.left;
         y1 = r.top - cRect.top + r.height / 2;
         const dy = y1 - hubCy;
         const elbowX = x1 + (hubCx - hubRadius - x1) * 0.45;
-        const targetY = hubCy + Math.max(-68, Math.min(68, dy * 0.42));
-        const dxCircle = Math.sqrt(Math.max(0, (hubRadius - 12) ** 2 - (targetY - hubCy) ** 2));
+        const targetY = hubCy + Math.max(-78, Math.min(78, dy * 0.48));
+        const dxCircle = Math.sqrt(Math.max(0, hubRadius ** 2 - (targetY - hubCy) ** 2));
         x2 = hubCx - dxCircle;
         y2 = targetY;
         d = `M ${x1} ${y1} C ${elbowX} ${y1}, ${elbowX} ${y2}, ${x2} ${y2}`;
@@ -218,8 +218,8 @@ export function Projects() {
         y1 = r.top - cRect.top + r.height / 2;
         const dy = y1 - hubCy;
         const elbowX = x1 - (x1 - (hubCx + hubRadius)) * 0.45;
-        const targetY = hubCy + Math.max(-68, Math.min(68, dy * 0.42));
-        const dxCircle = Math.sqrt(Math.max(0, (hubRadius - 12) ** 2 - (targetY - hubCy) ** 2));
+        const targetY = hubCy + Math.max(-78, Math.min(78, dy * 0.48));
+        const dxCircle = Math.sqrt(Math.max(0, hubRadius ** 2 - (targetY - hubCy) ** 2));
         x2 = hubCx + dxCircle;
         y2 = targetY;
         d = `M ${x1} ${y1} C ${elbowX} ${y1}, ${elbowX} ${y2}, ${x2} ${y2}`;
@@ -252,8 +252,6 @@ export function Projects() {
 
   return (
     <section id="projets" className="projects-section py-12 sm:py-16">
-      <div aria-hidden="true" className="projects-grid-backdrop" />
-
       <div className="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14">
         <div className="mb-8">
           <h2 className="font-display font-bold text-[clamp(1.75rem,3vw,2.35rem)] tracking-[-0.02em] text-white m-0">
@@ -275,28 +273,32 @@ export function Projects() {
                 >
                   {traces.map((trace) => (
                     <g key={trace.id}>
-                      {trace.active && (
-                        <path
-                          d={trace.d}
-                          fill="none"
-                          stroke="#FF6A00"
-                          strokeWidth={5}
-                          opacity={0.14}
-                          strokeLinecap="round"
-                        />
-                      )}
                       <path
                         d={trace.d}
                         fill="none"
-                        stroke={trace.active ? '#FF6A00' : 'rgba(255, 255, 255, 0.14)'}
-                        strokeWidth={trace.active ? 2 : 1.25}
-                        opacity={trace.active ? 0.94 : 0.55}
+                        stroke={trace.active ? '#FF6A00' : 'rgba(255, 255, 255, 0.22)'}
+                        strokeWidth={trace.active ? 2.25 : 1.5}
+                        opacity={trace.active ? 1 : 0.65}
                         strokeLinecap="round"
                       />
                       {trace.active && (
                         <>
-                          <circle cx={trace.startX} cy={trace.startY} r="3.5" fill="#FF6A00" />
-                          <circle cx={trace.endX} cy={trace.endY} r="3" fill="#FF6A00" />
+                          <circle
+                            cx={trace.startX}
+                            cy={trace.startY}
+                            r="4"
+                            fill="#FF6A00"
+                            stroke="#0D0E12"
+                            strokeWidth="2"
+                          />
+                          <circle
+                            cx={trace.endX}
+                            cy={trace.endY}
+                            r="4.5"
+                            fill="#FF6A00"
+                            stroke="#0D0E12"
+                            strokeWidth="2"
+                          />
                         </>
                       )}
                     </g>
@@ -343,49 +345,91 @@ export function Projects() {
                     ))}
                   </div>
 
-                  {/* Noyau central avec globe réseau SVG */}
+                  {/* Noyau central redessiné (cadran orbital de précision) */}
                   <div className="flex items-center justify-center">
                     <div ref={hubRef} className="projects-hub-stage">
                       <div aria-hidden="true" className="projects-hub-ring-outer" />
-                      <div aria-hidden="true" className="projects-hub-ring-inner hub-orbit-spin" />
+
+                      {/* Graduations radiales + arcs segmentés en rotation lente */}
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 260 260"
+                        className="pointer-events-none absolute inset-0 w-full h-full hub-orbit-spin"
+                      >
+                        {Array.from({ length: 24 }).map((_, i) => {
+                          const angle = (i * 15 * Math.PI) / 180;
+                          const isMajor = i % 3 === 0;
+                          const r1 = isMajor ? 114 : 118;
+                          const r2 = 123;
+                          return (
+                            <line
+                              key={i}
+                              x1={130 + Math.cos(angle) * r1}
+                              y1={130 + Math.sin(angle) * r1}
+                              x2={130 + Math.cos(angle) * r2}
+                              y2={130 + Math.sin(angle) * r2}
+                              stroke={isMajor ? '#FF6A00' : 'rgba(255, 255, 255, 0.22)'}
+                              strokeWidth={isMajor ? 2 : 1}
+                              strokeLinecap="round"
+                            />
+                          );
+                        })}
+                        <circle
+                          cx="130"
+                          cy="130"
+                          r="106"
+                          fill="none"
+                          stroke="#FF6A00"
+                          strokeWidth="2.5"
+                          strokeDasharray="48 118"
+                          strokeLinecap="round"
+                          opacity="0.82"
+                        />
+                      </svg>
+
+                      <div aria-hidden="true" className="projects-hub-ring-inner" />
 
                       <div className="projects-hub-core">
-                        {/* Globe filaire discret */}
+                        {/* Globe géométrique discret */}
                         <svg
                           aria-hidden="true"
                           viewBox="0 0 120 120"
-                          className="absolute inset-0 w-full h-full opacity-20 pointer-events-none"
+                          className="absolute inset-0 w-full h-full opacity-[0.14] pointer-events-none"
                         >
-                          <circle cx="60" cy="60" r="46" stroke="#FF6A00" strokeWidth="1" fill="none" />
-                          <ellipse cx="60" cy="60" rx="22" ry="46" stroke="#FFFFFF" strokeWidth="0.9" fill="none" />
-                          <ellipse cx="60" cy="60" rx="46" ry="18" stroke="#FFFFFF" strokeWidth="0.9" fill="none" />
-                          <line x1="14" y1="60" x2="106" y2="60" stroke="#FF6A00" strokeWidth="0.8" />
-                          <line x1="60" y1="14" x2="60" y2="106" stroke="#FF6A00" strokeWidth="0.8" />
+                          <circle cx="60" cy="60" r="48" stroke="#FFFFFF" strokeWidth="1" fill="none" />
+                          <ellipse cx="60" cy="60" rx="22" ry="48" stroke="#FF6A00" strokeWidth="0.9" fill="none" />
+                          <ellipse cx="60" cy="60" rx="48" ry="18" stroke="#FFFFFF" strokeWidth="0.9" fill="none" />
+                          <line x1="12" y1="60" x2="108" y2="60" stroke="#FF6A00" strokeWidth="0.7" />
+                          <line x1="60" y1="12" x2="60" y2="108" stroke="#FF6A00" strokeWidth="0.7" />
                         </svg>
 
-                        <div className="relative z-10 space-y-1">
+                        <div className="relative z-10 flex flex-col items-center">
                           {hoveredProject ? (
                             <>
-                              <span className="block text-[10.5px] font-bold uppercase tracking-wider text-[#FF6A00]">
+                              <span className="block text-[10px] font-bold uppercase tracking-widest text-[#FF6A00]">
                                 {PROJECT_CATEGORIES[hoveredProject.category]}
                               </span>
-                              <strong className="block font-display font-bold text-base text-white leading-tight">
+                              <strong className="block font-display font-bold text-[15px] text-white leading-tight mt-0.5">
                                 {hoveredProject.title}
                               </strong>
+                              <span aria-hidden="true" className="projects-hub-rule" />
                               <span className="block text-[11px] text-[#CBD5E1] leading-snug">
                                 {hoveredProject.stack.join(' · ')}
                               </span>
                             </>
                           ) : (
                             <>
-                              <strong className="block font-display font-bold text-[2rem] leading-none text-[#FF6A00] tabular-nums">
+                              <strong className="block font-display font-bold text-[2.25rem] leading-none text-[#FF6A00] tabular-nums">
                                 {PROJECTS.length}
                               </strong>
-                              <span className="block font-display font-bold text-sm text-white">
+                              <span className="block font-display font-bold text-[14.5px] text-white mt-1">
                                 Projets réalisés
                               </span>
-                              <span className="block text-[10.5px] text-[#A1A1AA]">
-                                Sécurité · Réseaux · Apps · Données
+                              <span aria-hidden="true" className="projects-hub-rule" />
+                              <span className="block text-[10.5px] text-[#CBD5E1] leading-snug">
+                                Sécurité · Réseaux
+                                <br />
+                                Apps · Données
                               </span>
                             </>
                           )}

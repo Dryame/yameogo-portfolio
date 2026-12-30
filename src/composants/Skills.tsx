@@ -9,6 +9,8 @@ interface ConnectorLine {
   d: string;
   dotX: number;
   dotY: number;
+  endX: number;
+  endY: number;
   active: boolean;
 }
 
@@ -60,7 +62,7 @@ export function Skills() {
 
     const hubCx = hRect.left - sRect.left + hRect.width / 2;
     const hubCy = hRect.top - sRect.top + hRect.height / 2;
-    const hubR = hRect.width / 2 + 12;
+    const hubR = hRect.width / 2;
 
     const nextLines: ConnectorLine[] = [];
 
@@ -69,7 +71,7 @@ export function Skills() {
       if (!card) return;
       const cRect = card.getBoundingClientRect();
 
-      const fallbackAngles = [-52, -16, 18, 52];
+      const fallbackAngles = [-50, -16, 16, 50];
       const angleDeg = DOMAIN_META[group.name]?.angleDeg ?? fallbackAngles[idx % 4];
       const rad = (angleDeg * Math.PI) / 180;
 
@@ -88,7 +90,7 @@ export function Skills() {
       const d = `M ${dotX} ${dotY} L ${elbowX} ${elbowY} L ${endX} ${endY}`;
       const active = hoveredName === null || hoveredName === group.name;
 
-      nextLines.push({ id: group.name, d, dotX, dotY, active });
+      nextLines.push({ id: group.name, d, dotX, dotY, endX, endY, active });
     });
 
     setStageSize({ w: sRect.width, h: sRect.height });
@@ -132,17 +134,27 @@ export function Skills() {
                     <path
                       d={line.d}
                       fill="none"
-                      stroke={line.active ? '#FF6A00' : 'rgba(255, 255, 255, 0.16)'}
-                      strokeWidth={line.active ? 2 : 1.25}
-                      opacity={line.active ? 0.92 : 0.45}
+                      stroke={line.active ? '#FF6A00' : 'rgba(13, 14, 18, 0.24)'}
+                      strokeWidth={line.active ? 2.25 : 1.5}
+                      opacity={line.active ? 0.95 : 0.7}
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     />
                     <circle
                       cx={line.dotX}
                       cy={line.dotY}
-                      r={line.active ? 5 : 3.5}
-                      fill={line.active ? '#FF6A00' : '#52525B'}
+                      r={line.active ? 5.5 : 4}
+                      fill={line.active ? '#FF6A00' : '#6B7280'}
+                      stroke="#FFFFFF"
+                      strokeWidth="2.5"
+                    />
+                    <circle
+                      cx={line.endX}
+                      cy={line.endY}
+                      r={line.active ? 4 : 3}
+                      fill={line.active ? '#FF6A00' : '#6B7280'}
+                      stroke="#FFFFFF"
+                      strokeWidth="1.5"
                     />
                   </g>
                 ))}
@@ -152,16 +164,49 @@ export function Skills() {
             {/* Disque central gauche */}
             <div className="relative z-10 flex items-center justify-center">
               <div ref={hubRef} className="skills-hub-wrap">
+                {/* Graduations radiales fines sur l'anneau externe */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 320 320"
+                  className="pointer-events-none absolute inset-0 w-full h-full"
+                >
+                  {Array.from({ length: 24 }).map((_, i) => {
+                    const angle = (i * 15 * Math.PI) / 180;
+                    const isMajor = i % 3 === 0;
+                    const r1 = isMajor ? 146 : 150;
+                    const r2 = 156;
+                    const x1 = 160 + Math.cos(angle) * r1;
+                    const y1 = 160 + Math.sin(angle) * r1;
+                    const x2 = 160 + Math.cos(angle) * r2;
+                    const y2 = 160 + Math.sin(angle) * r2;
+                    return (
+                      <line
+                        key={i}
+                        x1={x1}
+                        y1={y1}
+                        x2={x2}
+                        y2={y2}
+                        stroke={isMajor ? '#FF6A00' : 'rgba(13, 14, 18, 0.22)'}
+                        strokeWidth={isMajor ? 2 : 1}
+                        strokeLinecap="round"
+                      />
+                    );
+                  })}
+                </svg>
+
+                <div aria-hidden="true" className="skills-hub-ring-dashed" />
+
                 <div className="skills-hub-core">
                   {activeGroup ? (
                     <>
-                      <span className="block text-[11px] font-bold uppercase tracking-wider text-[#FF6A00] mb-1">
+                      <span className="block text-[11px] font-bold uppercase tracking-widest text-[#FF6A00] mb-1">
                         Axe 0{SKILL_GROUPS.indexOf(activeGroup) + 1}
                       </span>
                       <h2 className="font-display font-bold text-lg sm:text-xl leading-snug text-white m-0">
                         {activeGroup.name}
                       </h2>
-                      <span className="block text-xs text-[#CBD5E1] mt-2">
+                      <span aria-hidden="true" className="skills-hub-rule" />
+                      <span className="block text-xs text-[#CBD5E1]">
                         {activeGroup.items.length} compétences clés
                       </span>
                     </>
@@ -172,7 +217,8 @@ export function Skills() {
                         <span className="block text-[#FF6A00] my-0.5">&amp;</span>
                         compétences
                       </h2>
-                      <span className="block text-xs text-[#CBD5E1] mt-2.5">
+                      <span aria-hidden="true" className="skills-hub-rule" />
+                      <span className="block text-xs text-[#CBD5E1]">
                         {SKILL_GROUPS.length} axes techniques
                       </span>
                     </>
@@ -183,12 +229,11 @@ export function Skills() {
 
             {/* Capsules horizontales empilées à droite */}
             <div className="relative z-10 flex flex-col gap-4 sm:gap-5">
-              {SKILL_GROUPS.map((group, index) => {
+              {SKILL_GROUPS.map((group) => {
                 const meta = DOMAIN_META[group.name] || { icon: Code2, angleDeg: 0 };
                 const Icon = meta.icon;
                 const isActive = hoveredName === group.name;
                 const isDimmed = hoveredName !== null && !isActive;
-                const numberLabel = String(index + 1).padStart(2, '0');
 
                 return (
                   <article
@@ -227,8 +272,6 @@ export function Skills() {
                         {group.items.join(' · ')}
                       </p>
                     </div>
-
-                    <span className="skill-capsule-index">{numberLabel}</span>
                   </article>
                 );
               })}
