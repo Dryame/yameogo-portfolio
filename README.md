@@ -1,20 +1,54 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Portfolio — Idrissa Yaméogo
 
-# Run and deploy your AI Studio app
+Site portfolio personnel d’**Idrissa Yaméogo**, élève ingénieur en génie informatique à l’École Polytechnique de Ouagadougou (EPO), orienté cybersécurité, réseaux et développement web.
 
-This contains everything you need to run your app locally.
+- **Site en ligne** : [https://dryame.github.io/yameogo-portfolio/](https://dryame.github.io/yameogo-portfolio/)
+- **Dépôt** : [https://github.com/Dryame/yameogo-portfolio](https://github.com/Dryame/yameogo-portfolio)
 
-View your app in AI Studio: https://ai.studio/apps/5a8ee3cd-51e3-4830-ae91-72422b4dffd1
+## Arborescence
 
-## Run Locally
+```text
+yameogo-portfolio/
+├── .github/workflows/deploy.yml   # Déploiement GitHub Pages
+├── public/medias/                 # Photos, logos, projets et certificats
+├── src/
+│   ├── composants/                # Composants React du site
+│   ├── donnees/portfolio.ts       # Données du profil, projets et parcours
+│   ├── styles/                    # Feuilles de style par section
+│   ├── App.tsx
+│   └── main.tsx
+├── .npmrc
+├── index.html
+├── package.json
+├── synchroniser-github.sh
+├── vercel.json
+└── vite.config.ts
+```
 
-**Prerequisites:**  Node.js
+## Technologies
 
+React 19 · TypeScript · Vite 8 · Tailwind CSS v4 · Lucide React
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Lancer en local
+
+```bash
+git clone https://github.com/Dryame/yameogo-portfolio.git
+cd yameogo-portfolio
+npm install --legacy-peer-deps
+npm run dev
+```
+
+Build de production :
+
+```bash
+npm run build
+```
+
+## Déploiement
+
+- **GitHub Pages** : automatique à chaque `push` via `.github/workflows/deploy.yml`.
+- **Vercel** : configuré via `vercel.json` et `.npmrc`.
+
+## Licence
+
+Apache-2.0
