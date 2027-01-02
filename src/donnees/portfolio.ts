@@ -72,7 +72,7 @@ export const PROFILE = {
   speakingAlt: 'Idrissa Yaméogo en casque et gilet de chantier',
   speakingTitle: 'Génie Informatique',
   speakingSubtitle: 'École Polytechnique de Ouagadougou',
-  contactBgImage: mediaUrl('medias/photos/contact-bg.png'),
+  contactBgImage: mediaUrl('medias/photos/contact-bg.jpg'),
   heroBgImage: mediaUrl('medias/photos/hero-bg.png'),
   aboutParagraphs: [
     'Je suis élève ingénieur en génie informatique à l’École Polytechnique de Ouagadougou (EPO), après avoir obtenu une licence en mathématiques appliquées.',

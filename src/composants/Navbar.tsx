@@ -21,7 +21,7 @@ export function Navbar({ activeSection }: NavbarProps) {
 
   return (
     <header className="site-header">
-      <div className="site-header-inner max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 flex items-center justify-between gap-8">
+      <div className="site-header-inner max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-14 flex items-center justify-between gap-3 sm:gap-6">
         <a
           href="#accueil"
           aria-label="Accueil Idrissa Yaméogo"
@@ -32,7 +32,7 @@ export function Navbar({ activeSection }: NavbarProps) {
 
         <nav
           aria-label="Navigation principale"
-          className="hidden md:flex items-center justify-center gap-7 lg:gap-9"
+          className="hidden md:flex items-center justify-center gap-5 lg:gap-9"
         >
           {NAV_LINKS.map((link) => {
             const isActive = currentActive === link.id;
@@ -55,7 +55,7 @@ export function Navbar({ activeSection }: NavbarProps) {
         <div className="flex items-center gap-3 shrink-0">
           <a
             href="#contact"
-            className="hidden sm:inline-flex items-center px-4 py-2 rounded-lg border border-[#FF6A00]/65 bg-transparent text-white text-sm font-bold whitespace-nowrap shrink-0 no-underline hover:bg-[#FF6A00] hover:text-[#0D0E12] hover:border-[#FF6A00] transition-colors duration-150"
+            className="hidden lg:inline-flex items-center px-4 py-2 rounded-lg border border-[#FF6A00]/65 bg-transparent text-white text-sm font-bold whitespace-nowrap shrink-0 no-underline hover:bg-[#FF6A00] hover:text-[#0D0E12] hover:border-[#FF6A00] transition-colors duration-150"
           >
             Me contacter
           </a>

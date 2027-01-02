@@ -14,7 +14,7 @@ const QUICK_LINKS = [
 export function Footer() {
   return (
     <footer className="site-footer">
-      <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 py-9 grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-10 lg:px-14 py-9 grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
         <div className="space-y-2.5">
           <a
             href="#accueil"
@@ -82,7 +82,7 @@ export function Footer() {
       </div>
 
       <div className="footer-bottom-band py-3.5">
-        <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#A1A1AA]">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-10 lg:px-14 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#A1A1AA]">
           <span>© 2026 Idrissa Yaméogo</span>
           <span>Ouagadougou, Burkina Faso</span>
         </div>

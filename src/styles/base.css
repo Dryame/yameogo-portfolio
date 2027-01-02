@@ -8,6 +8,7 @@
     font-size: 16px;
     background-color: var(--bg-dark);
     color: var(--ink-light);
+    overflow-x: clip;
   }
 
   body {
@@ -18,6 +19,7 @@
     font-size: 1.04rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
 
   h1,
@@ -63,4 +65,33 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Ligne éditoriale centrée avec losange orange partagée par les titres de sections */
+.section-heading-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.section-heading-rule::before,
+.section-heading-rule::after {
+  content: "";
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255, 106, 0, 0.75));
+}
+
+.section-heading-rule::after {
+  background: linear-gradient(to left, transparent, rgba(255, 106, 0, 0.75));
+}
+
+.section-heading-diamond {
+  width: 6px;
+  height: 6px;
+  background-color: #ff6a00;
+  transform: rotate(45deg);
+  flex-shrink: 0;
 }

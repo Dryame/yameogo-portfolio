@@ -16,15 +16,15 @@
 
 .formation-tab-shell {
   position: relative;
-  padding: 14px 0;
+  padding: 9px 0;
 }
 
 .formation-tab-top,
 .formation-tab-bottom {
   position: absolute;
-  left: 16%;
-  right: 16%;
-  height: 28px;
+  left: 18%;
+  right: 18%;
+  height: 18px;
   background-color: #ff6a00;
   pointer-events: none;
   z-index: 0;
@@ -33,18 +33,18 @@
 
 .formation-tab-top {
   top: 0;
-  border-radius: 14px 14px 0 0;
+  border-radius: 10px 10px 0 0;
 }
 
 .formation-tab-bottom {
   bottom: 0;
-  border-radius: 0 0 14px 14px;
+  border-radius: 0 0 10px 10px;
 }
 
 .formation-tab-shell:hover .formation-tab-top,
 .formation-tab-shell:hover .formation-tab-bottom {
-  left: 12%;
-  right: 12%;
+  left: 14%;
+  right: 14%;
 }
 
 .formation-tab-card {
@@ -52,17 +52,17 @@
   z-index: 1;
   background-color: #15171e;
   color: #f8fafc;
-  border: 2px solid #ff6a00;
-  border-radius: 20px;
-  box-shadow: 0 14px 28px rgba(13, 14, 18, 0.16);
+  border: 1.5px solid #ff6a00;
+  border-radius: 16px;
+  box-shadow: 0 12px 24px rgba(13, 14, 18, 0.14);
   transition: transform 180ms ease;
 }
 
 .formation-tab-shell:hover .formation-tab-card {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
-/* 2. Expériences : cartes verticales dans berceaux en U reliés */
+/* 2. Expériences : cartes verticales compactes dans berceaux en U reliés */
 .experiences-section {
   position: relative;
   overflow: hidden;
@@ -72,7 +72,7 @@
 
 .exp-card-shell {
   position: relative;
-  padding: 0 10px 10px;
+  padding: 0 7px 7px;
 }
 
 .exp-cradle {
@@ -80,11 +80,11 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 54%;
-  border-radius: 0 0 22px 22px;
-  border-left: 7px solid #ff6a00;
-  border-right: 7px solid #ff6a00;
-  border-bottom: 7px solid #ff6a00;
+  height: 50%;
+  border-radius: 0 0 18px 18px;
+  border-left: 5px solid #ff6a00;
+  border-right: 5px solid #ff6a00;
+  border-bottom: 5px solid #ff6a00;
   background-color: rgba(255, 106, 0, 0.08);
   pointer-events: none;
   z-index: 0;
@@ -103,8 +103,8 @@
   .exp-connector {
     position: absolute;
     top: 56%;
-    right: -1.75rem;
-    width: 1.75rem;
+    right: -1.25rem;
+    width: 1.25rem;
     height: 2px;
     display: flex;
     align-items: center;
@@ -114,8 +114,8 @@
   }
 
   .exp-connector-dot {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     border-radius: 9999px;
     background-color: #ffffff;
     border: 2px solid #ff6a00;
@@ -125,19 +125,19 @@
 .exp-card-body {
   position: relative;
   z-index: 1;
-  border-radius: 16px;
+  border-radius: 13px;
   background-color: #15171e;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.34);
   transition: transform 180ms ease, border-color 180ms ease;
 }
 
 .exp-card-shell:hover .exp-card-body {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: rgba(255, 106, 0, 0.6);
 }
 
-/* 3. Certificats : cartes horizontales à crochets orange */
+/* 3. Certificats et attestations : cartes horizontales pleine largeur fidèles au modèle */
 .certificats-section {
   position: relative;
   overflow: hidden;
@@ -145,60 +145,188 @@
   color: #111216;
 }
 
-.cert-bracket-card {
-  position: relative;
-  border-radius: 18px;
+/* Ligne et badge compteur en haut à droite */
+.cert-header-line {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .cert-header-line {
+    display: block;
+    width: 96px;
+    height: 1.5px;
+    background: linear-gradient(to right, transparent, #ff6a00);
+  }
+}
+
+.cert-count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   background-color: #ffffff;
-  border: 1px solid rgba(17, 18, 22, 0.1);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  border: 1.5px solid rgba(255, 106, 0, 0.55);
+  border-radius: 9999px;
+  padding: 0.2rem 0.75rem 0.2rem 0.25rem;
+  box-shadow: 0 5px 14px rgba(13, 14, 18, 0.06);
 }
 
-.cert-bracket-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
-}
-
-.cert-bracket-card::before,
-.cert-bracket-card::after {
-  content: "";
-  position: absolute;
-  top: -1px;
-  bottom: -1px;
-  width: 28px;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.cert-bracket-card::before {
-  left: -1px;
-  border-left: 8px solid #ff6a00;
-  border-top: 8px solid #ff6a00;
-  border-bottom: 8px solid #ff6a00;
-  border-radius: 18px 0 0 18px;
-}
-
-.cert-bracket-card::after {
-  right: -1px;
-  border-right: 8px solid #ff6a00;
-  border-top: 8px solid #ff6a00;
-  border-bottom: 8px solid #ff6a00;
-  border-radius: 0 18px 18px 0;
-}
-
-.cert-accent-rule {
-  height: 2px;
-  width: 100%;
-  background-color: rgba(255, 106, 0, 0.25);
+/* Carte horizontale compacte */
+.cert-showcase-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background-color: #ffffff;
+  border: 1px solid rgba(13, 14, 18, 0.09);
+  box-shadow: 0 8px 22px rgba(13, 14, 18, 0.07);
+  overflow: hidden;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.cert-accent-rule::before {
-  content: "";
+@media (min-width: 768px) {
+  .cert-showcase-card {
+    flex-direction: row;
+    align-items: stretch;
+  }
+}
+
+.cert-showcase-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(13, 14, 18, 0.1);
+}
+
+/* Décor diagonal discret sur le côté droit de la carte */
+.cert-card-sheen {
   position: absolute;
-  left: 0;
   top: 0;
-  width: 44px;
-  height: 2px;
+  right: 0;
+  bottom: 0;
+  width: 34%;
+  background: linear-gradient(
+    120deg,
+    transparent 24%,
+    rgba(255, 106, 0, 0.065) 24%,
+    rgba(255, 106, 0, 0.065) 54%,
+    rgba(255, 106, 0, 0.13) 54%,
+    rgba(255, 106, 0, 0.13) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Volet gauche noir compact avec rubans orange et aperçu incliné */
+.cert-preview-pane {
+  position: relative;
+  background-color: #0d0e12;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.1rem;
+  min-height: 124px;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: 0;
+}
+
+@media (min-width: 768px) {
+  .cert-preview-pane {
+    width: 178px;
+    min-height: 126px;
+    padding: 0.9rem 1rem;
+  }
+}
+
+.cert-preview-ribbon {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cert-preview-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -20px;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 42px;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(255, 106, 0, 0.45) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.cert-preview-doc {
+  position: relative;
+  z-index: 2;
+  width: 122px;
+  height: 86px;
+  background-color: #ffffff;
+  border-radius: 6px;
+  padding: 3px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+  transform: rotate(-4deg);
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cert-showcase-card:hover .cert-preview-doc {
+  transform: rotate(0deg) scale(1.04);
+}
+
+/* Bouton noir arrondi cerclé d'orange */
+.cert-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1.05rem;
+  border-radius: 9999px;
+  background-color: #0d0e12;
+  color: #ffffff;
+  border: 1.5px solid #ff6a00;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(13, 14, 18, 0.14);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.cert-cta-btn:hover {
   background-color: #ff6a00;
+  color: #0d0e12;
+  transform: translateY(-1px);
+}
+
+.cert-cta-btn:focus-visible {
+  outline: 2px solid #ff6a00;
+  outline-offset: 2px;
+}
+
+/* Pastille icône grise ronde dans la ligne métadonnées */
+.cert-meta-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background-color: #eceef2;
+  color: #111216;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-showcase-card,
+  .cert-preview-doc,
+  .cert-cta-btn {
+    transition: none;
+  }
 }

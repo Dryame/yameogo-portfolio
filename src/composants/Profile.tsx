@@ -11,7 +11,17 @@ const SCHOOL_YEARS: Record<string, string> = {
 export function Profile() {
   return (
     <section id="profil" className="profile-section py-14 sm:py-18">
-      <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-[400px_1fr] gap-10 lg:gap-14 items-center">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-10 lg:px-14">
+        <div className="text-center mb-9 sm:mb-11">
+          <h2 className="font-display font-bold text-[clamp(1.85rem,3.2vw,2.5rem)] tracking-[-0.02em] text-white m-0">
+            À propos de moi
+          </h2>
+          <div aria-hidden="true" className="section-heading-rule">
+            <span className="section-heading-diamond" />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-[340px_1fr] xl:grid-cols-[400px_1fr] gap-8 lg:gap-12 xl:gap-14 items-center">
         <div className="flex flex-col items-center">
           <div className="relative pb-4 pl-4 w-full">
             <div
@@ -41,7 +51,7 @@ export function Profile() {
             aria-hidden="true"
             viewBox="0 0 210 105"
             fill="none"
-            className="pointer-events-none absolute top-0 left-0 w-[180px] sm:w-[210px] h-[90px] sm:h-[105px] z-10"
+            className="pointer-events-none absolute top-0 left-0 w-[132px] sm:w-[210px] h-[66px] sm:h-[105px] z-10"
           >
             <path
               d="M 2 98 L 2 2 L 195 2"
@@ -59,7 +69,7 @@ export function Profile() {
             aria-hidden="true"
             viewBox="0 0 210 105"
             fill="none"
-            className="pointer-events-none absolute bottom-0 right-0 w-[180px] sm:w-[210px] h-[90px] sm:h-[105px] z-10"
+            className="pointer-events-none absolute bottom-0 right-0 w-[132px] sm:w-[210px] h-[66px] sm:h-[105px] z-10"
           >
             <path
               d="M 208 7 L 208 103 L 15 103"
@@ -77,12 +87,8 @@ export function Profile() {
           <span aria-hidden="true" className="profile-hud-ticks profile-hud-ticks--top hidden sm:block" />
           <span aria-hidden="true" className="profile-hud-ticks profile-hud-ticks--bottom hidden sm:block" />
 
-          <div className="profile-hud-inner p-6 sm:p-8 flex flex-col items-start">
-            <h2 className="font-display font-bold text-[clamp(1.85rem,3.2vw,2.55rem)] tracking-[-0.02em] text-white m-0">
-              À propos de moi
-            </h2>
-
-            <div className="mt-4 space-y-3 text-[#CBD5E1] text-[0.98rem] sm:text-base leading-relaxed max-w-2xl">
+          <div className="profile-hud-inner p-5 sm:p-8 flex flex-col items-start">
+            <div className="space-y-3 text-[#CBD5E1] text-[0.98rem] sm:text-base leading-relaxed max-w-2xl">
               <p className="m-0">{PROFILE.aboutParagraphs[0]}</p>
               <p className="m-0">{PROFILE.aboutParagraphs[1]}</p>
               <p className="m-0">{PROFILE.aboutParagraphs[2]}</p>
@@ -135,6 +141,7 @@ export function Profile() {
               </a>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>

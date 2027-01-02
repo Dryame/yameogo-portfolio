@@ -84,18 +84,25 @@ export function Contact() {
         src={PROFILE.contactBgImage}
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+        className="contact-bg-img"
       />
       <div aria-hidden="true" className="contact-bg-overlay" />
 
-      <div className="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-8 lg:gap-12 items-start">
-        <aside className="flex flex-col gap-5 text-white">
+      <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-10 lg:px-14">
+        <div className="text-center mb-9 sm:mb-11">
           <h2 className="font-display font-bold text-[clamp(1.85rem,3.4vw,2.55rem)] tracking-[-0.02em] text-white m-0">
             Me contacter
           </h2>
+          <div aria-hidden="true" className="section-heading-rule">
+            <span className="section-heading-diamond" />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-8 lg:gap-12 items-start">
+        <aside className="flex flex-col gap-5 text-white">
 
           <div className="space-y-3">
-            <div className="contact-aside-row px-4 py-3 flex items-center justify-between gap-3">
+            <div className="contact-aside-row px-3.5 sm:px-4 py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
               <a
                 href={`mailto:${PROFILE.email}`}
                 className="flex items-center gap-3 text-white no-underline group min-w-0"
@@ -133,7 +140,7 @@ export function Contact() {
               </button>
             </div>
 
-            <div className="contact-aside-row px-4 py-3 flex items-center justify-between gap-3">
+            <div className="contact-aside-row px-3.5 sm:px-4 py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
               <a
                 href={PROFILE.phoneHref}
                 className="flex items-center gap-3 text-white no-underline group min-w-0"
@@ -279,7 +286,7 @@ export function Contact() {
           <div className="pt-1 flex flex-wrap items-center gap-3">
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-lg bg-[#FF6A00] text-[#0D0E12] font-bold text-sm sm:text-base cursor-pointer hover:bg-[#FF8533] transition-colors whitespace-nowrap shrink-0"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-[#FF6A00] text-[#0D0E12] font-bold text-sm sm:text-base cursor-pointer hover:bg-[#FF8533] transition-colors whitespace-nowrap shrink-0"
             >
               Envoyer le message
             </button>
@@ -287,7 +294,7 @@ export function Contact() {
             <button
               type="button"
               onClick={handleReset}
-              className="px-5 py-2.5 rounded-lg bg-transparent border border-white/20 text-white font-bold text-sm sm:text-base cursor-pointer hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors whitespace-nowrap shrink-0"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-transparent border border-white/20 text-white font-bold text-sm sm:text-base cursor-pointer hover:border-[#FF6A00] hover:text-[#FF6A00] transition-colors whitespace-nowrap shrink-0"
             >
               Réinitialiser
             </button>
@@ -299,6 +306,7 @@ export function Contact() {
             )}
           </div>
         </form>
+        </div>
       </div>
     </section>
   );
