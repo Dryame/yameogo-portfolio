@@ -1,6 +1,6 @@
 /* Composant image avec affichage de repli en cas d'erreur */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ImageOff } from 'lucide-react';
 
 interface ResilientImageProps {
@@ -26,6 +26,10 @@ export function ResilientImage({
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
+  useEffect(() => {
+    setHasError(false);
+  }, [src]);
+
   if (hasError) {
     return (
       <div
@@ -49,7 +53,6 @@ export function ResilientImage({
       width={width}
       height={height}
       loading={loading}
-      referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}
       style={style}

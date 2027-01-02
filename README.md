@@ -17,10 +17,9 @@ yameogo-portfolio/
 │   ├── styles/                    # Feuilles de style par section
 │   ├── App.tsx
 │   └── main.tsx
-├── .npmrc
 ├── index.html
 ├── package.json
-├── synchroniser-github.sh
+├── tsconfig.json
 ├── vercel.json
 └── vite.config.ts
 ```
@@ -34,20 +33,21 @@ React 19 · TypeScript · Vite 8 · Tailwind CSS v4 · Lucide React
 ```bash
 git clone https://github.com/Dryame/yameogo-portfolio.git
 cd yameogo-portfolio
-npm install --legacy-peer-deps
+npm install
 npm run dev
 ```
 
-Build de production :
+Vérification TypeScript et build de production :
 
 ```bash
+npm run lint
 npm run build
 ```
 
 ## Déploiement
 
 - **GitHub Pages** : automatique à chaque `push` via `.github/workflows/deploy.yml`.
-- **Vercel** : configuré via `vercel.json` et `.npmrc`.
+- **Vercel** : configuré via `vercel.json`.
 
 ## Licence
 
