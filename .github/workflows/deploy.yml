@@ -30,7 +30,7 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Installation des dépendances
-        run: npm ci
+        run: npm install
 
       - name: Compilation du site
         env:
